@@ -1,0 +1,382 @@
+package com.rescuelink.assistance.service;
+
+import java.time.Instant;
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.UUID;
+
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Isolation;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
+
+import com.rescuelink.assignment.service.AssignedCancellationService;
+import com.rescuelink.assistance.dto.*;
+import com.rescuelink.assistance.entity.AssistanceRequest;
+import com.rescuelink.assistance.repository.AssistanceRequestRepository;
+import com.rescuelink.common.enums.*;
+import com.rescuelink.event.BusinessEventPublisher;
+import com.rescuelink.event.model.*;
+import com.rescuelink.matching.dto.MatchingRequest;
+import com.rescuelink.matching.dto.NearbyMechanicResponse;
+import com.rescuelink.matching.service.MechanicMatchingService;
+import com.rescuelink.notification.service.AssistanceBroadcastService;
+import com.rescuelink.user.entity.User;
+import com.rescuelink.user.repository.UserRepository;
+
+@Service
+@Transactional
+public class AssistanceRequestService {
+
+    private static final List<RequestStatus> ACTIVE_STATUSES =
+            List.of(
+                    RequestStatus.SEARCHING,
+                    RequestStatus.ASSIGNED
+            );
+
+    private final AssistanceRequestRepository requestRepository;
+    private final UserRepository userRepository;
+    private final MechanicMatchingService matchingService;
+    private final AssistanceBroadcastService broadcastService;
+    private final AssignedCancellationService assignedCancellationService;
+    private final BusinessEventPublisher businessEventPublisher;
+
+    public AssistanceRequestService(
+            AssistanceRequestRepository requestRepository,
+            UserRepository userRepository,
+            MechanicMatchingService matchingService,
+            AssistanceBroadcastService broadcastService,
+            AssignedCancellationService assignedCancellationService,
+            BusinessEventPublisher businessEventPublisher) {
+
+        this.requestRepository = requestRepository;
+        this.userRepository = userRepository;
+        this.matchingService = matchingService;
+        this.broadcastService = broadcastService;
+        this.assignedCancellationService = assignedCancellationService;
+        this.businessEventPublisher = businessEventPublisher;
+    }
+
+    // CREATE ASSISTANCE REQUEST
+
+    public AssistanceResponse createRequest(
+            Long customerId,
+            CreateAssistanceRequest dto) {
+
+        User customer = userRepository
+                .findByIdForUpdate(customerId)
+                .orElseThrow(() ->
+                        new ResponseStatusException(
+                                HttpStatus.NOT_FOUND,
+                                "Customer not found"
+                        )
+                );
+
+        if (customer.getRole() != Role.CUSTOMER
+                || customer.getAccountStatus() != AccountStatus.ACTIVE) {
+
+            throw new ResponseStatusException(
+                    HttpStatus.FORBIDDEN,
+                    "Customer account is not eligible"
+            );
+        }
+
+        LocalDateTime now = LocalDateTime.now();
+
+        List<AssistanceRequest> activeRequests =
+                requestRepository.findActiveForUpdate(
+                        customerId,
+                        ACTIVE_STATUSES
+                );
+
+        for (AssistanceRequest active : activeRequests) {
+
+            if (active.getStatus() == RequestStatus.SEARCHING
+                    && !active.getExpiresAt().isAfter(now)) {
+
+                expireRequest(active);
+
+            } else {
+
+                throw new ResponseStatusException(
+                        HttpStatus.CONFLICT,
+                        "You already have an active assistance request"
+                );
+            }
+        }
+
+        MatchingRequest matchingRequest =
+                new MatchingRequest(
+                        dto.latitude(),
+                        dto.longitude(),
+                        dto.searchRadiusKm(),
+                        dto.serviceType(),
+                        dto.vehicleType()
+                );
+
+        List<NearbyMechanicResponse> mechanics =
+                matchingService.findNearby(matchingRequest);
+
+        if (mechanics.isEmpty()) {
+
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "No eligible mechanics are currently available"
+            );
+        }
+
+        AssistanceRequest request = new AssistanceRequest();
+
+        request.setRequestReference(
+                "RL-" + UUID.randomUUID()
+        );
+
+        request.setCustomer(customer);
+        request.setVehicleType(dto.vehicleType());
+        request.setVehicleNumber(dto.vehicleNumber());
+        request.setServiceType(dto.serviceType());
+        request.setDescription(dto.description().trim());
+
+        request.setLatitude(dto.latitude());
+        request.setLongitude(dto.longitude());
+        request.setAddress(dto.address());
+        request.setSearchRadiusKm(dto.searchRadiusKm());
+
+        request.setEstimatedCost(
+                mechanics.get(0)
+                        .estimate()
+                        .estimatedCost()
+        );
+
+        request.setStatus(RequestStatus.SEARCHING);
+
+        request.setExpiresAt(
+                LocalDateTime.now().plusMinutes(10)
+        );
+
+        AssistanceRequest saved =
+                requestRepository.saveAndFlush(request);
+
+        // Existing real-time notifications.
+
+        broadcastService.broadcastRequest(
+                saved.getId(),
+                mechanics
+        );
+
+        // New business event.
+
+        businessEventPublisher.publish(
+                new AssistanceCreatedEvent(
+                        saved.getId(),
+                        customerId,
+                        saved.getRequestReference(),
+                        saved.getServiceType(),
+                        Instant.now()
+                )
+        );
+
+        return AssistanceResponse.from(saved);
+    }
+
+    // GET REQUEST BY ID
+
+    @Transactional(readOnly = true)
+    public AssistanceResponse getRequest(
+            Long customerId,
+            Long requestId) {
+
+        AssistanceRequest request = requestRepository
+                .findById(requestId)
+                .orElseThrow(() ->
+                        new ResponseStatusException(
+                                HttpStatus.NOT_FOUND,
+                                "Request not found"
+                        )
+                );
+
+        validateOwnership(request, customerId);
+
+        return AssistanceResponse.from(request);
+    }
+
+    // GET REQUEST HISTORY
+
+    @Transactional(readOnly = true)
+    public Page<AssistanceResponse> getMyRequests(
+            Long customerId,
+            int page,
+            int size) {
+
+        if (page < 0 || size < 1 || size > 100) {
+
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Invalid pagination parameters"
+            );
+        }
+
+        return requestRepository
+                .findByCustomer_IdOrderByCreatedAtDesc(
+                        customerId,
+                        PageRequest.of(page, size)
+                )
+                .map(AssistanceResponse::from);
+    }
+
+    // GET ACTIVE REQUEST
+
+    public AssistanceResponse getActiveRequest(
+            Long customerId) {
+
+        List<AssistanceRequest> requests =
+                requestRepository.findActiveForUpdate(
+                        customerId,
+                        ACTIVE_STATUSES
+                );
+
+        LocalDateTime now = LocalDateTime.now();
+
+        AssistanceResponse result = null;
+
+        for (AssistanceRequest request : requests) {
+
+            if (request.getStatus() == RequestStatus.SEARCHING
+                    && !request.getExpiresAt().isAfter(now)) {
+
+                expireRequest(request);
+
+            } else {
+
+                result = AssistanceResponse.from(request);
+            }
+        }
+
+        return result;
+    }
+
+    // CANCEL ASSISTANCE REQUEST
+
+    @Transactional(isolation = Isolation.READ_COMMITTED)
+    public AssistanceResponse cancelRequest(
+            Long customerId,
+            Long requestId,
+            CancelAssistanceRequest dto) {
+
+        if (dto == null) {
+
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Cancellation details are required"
+            );
+        }
+
+        String reason = dto.reason();
+
+        AssistanceRequest request = requestRepository
+                .findByIdForUpdate(requestId)
+                .orElseThrow(() ->
+                        new ResponseStatusException(
+                                HttpStatus.NOT_FOUND,
+                                "Assistance request not found"
+                        )
+                );
+
+        validateOwnership(request, customerId);
+
+        if (reason == null
+                || reason.isBlank()
+                || reason.length() > 255) {
+
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Valid cancellation reason is required"
+            );
+        }
+
+        // Assigned cancellation publishes its own event.
+
+        if (request.getStatus() == RequestStatus.ASSIGNED) {
+
+            assignedCancellationService.cancelAssignedRequest(
+                    request,
+                    customerId,
+                    reason.trim()
+            );
+
+            return AssistanceResponse.from(
+                    requestRepository.saveAndFlush(request)
+            );
+        }
+
+        if (request.getStatus() != RequestStatus.SEARCHING) {
+
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "Request cannot be cancelled"
+            );
+        }
+
+        if (!request.getExpiresAt().isAfter(
+                LocalDateTime.now())) {
+
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "Assistance request has expired"
+            );
+        }
+
+        request.setStatus(RequestStatus.CANCELLED);
+        request.setCancellationReason(reason.trim());
+
+        AssistanceRequest saved =
+                requestRepository.saveAndFlush(request);
+
+        businessEventPublisher.publish(
+                new AssistanceCancelledEvent(
+                        saved.getId(),
+                        null,
+                        customerId,
+                        null,
+                        reason.trim(),
+                        Instant.now()
+                )
+        );
+
+        return AssistanceResponse.from(saved);
+    }
+
+    // EXPIRE LOCKED SEARCHING REQUEST
+
+    private void expireRequest(AssistanceRequest request) {
+
+        request.setStatus(RequestStatus.EXPIRED);
+
+        businessEventPublisher.publish(
+                new AssistanceExpiredEvent(
+                        request.getId(),
+                        request.getCustomer().getId(),
+                        request.getRequestReference(),
+                        Instant.now()
+                )
+        );
+    }
+
+    // VALIDATE REQUEST OWNERSHIP
+
+    private void validateOwnership(
+            AssistanceRequest request,
+            Long customerId) {
+
+        if (!request.getCustomer().getId().equals(customerId)) {
+
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND,
+                    "Request not found"
+            );
+        }
+    }
+}

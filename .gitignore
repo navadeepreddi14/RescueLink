@@ -1,0 +1,81 @@
+# Java
+**/target/
+*.class
+
+# Node
+**/node_modules/
+**/dist/
+
+# Environment variables
+.env
+.env.local
+
+# IDE
+.idea/
+.metadata/
+.settings/
+.classpath
+.project
+
+# Logs
+*.log
+
+# Operating system
+Thumbs.db
+.DS_Store
+
+
+# Java and Maven
+target/
+*.class
+*.jar
+*.war
+
+# React and Node
+node_modules/
+dist/
+build/
+.vite/
+coverage/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+setup-env.cmd
+*.pem
+*.key
+*.jks
+*.p12
+application-local.properties
+application-secret.properties
+
+# Database dumps
+*.dump
+*.sql.gz
+*.sql.bak
+
+# IDE files
+.idea/
+.vscode/
+.settings/
+.classpath
+.project
+.factorypath
+*.iml
+
+# Logs
+*.log
+logs/
+
+# Backup files
+*.bak
+*.tmp
+
+# Duplicate backend directory
+/backend/backend/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini

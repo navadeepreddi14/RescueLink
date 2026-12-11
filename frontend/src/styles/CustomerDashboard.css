@@ -1,0 +1,98 @@
+.customer-fieldset {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin: 0;
+}
+
+.customer-fieldset select,
+.customer-fieldset textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #0f172a;
+    font: inherit;
+    outline: none;
+}
+
+.customer-fieldset select:focus,
+.customer-fieldset textarea:focus {
+    border-color: #ea580c;
+    box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.1);
+}
+
+.customer-fieldset textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.customer-mechanics {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%, 280px), 1fr)
+    );
+    gap: 20px;
+    margin-top: 24px;
+}
+
+.customer-price {
+    font-size: 26px;
+    color: #15803d;
+}
+
+.customer-table-wrapper {
+    overflow-x: auto;
+    margin-top: 20px;
+}
+
+.customer-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 13px;
+}
+
+.customer-table th {
+    background: #f1f5f9;
+    color: #334155;
+    padding: 14px;
+    white-space: nowrap;
+}
+
+.customer-table td {
+    padding: 15px 14px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.customer-table tr:hover {
+    background: #f8fafc;
+}
+
+.customer-status {
+    display: inline-block;
+    padding: 7px 10px;
+    border-radius: 6px;
+    background: #e2e8f0;
+    color: #334155;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.customer-fieldset .leaflet-container {
+    margin-top: 18px;
+    border: 1px solid #e2e8f0;
+}
+
+@media (max-width: 600px) {
+
+    .customer-table {
+        min-width: 650px;
+    }
+
+    .customer-fieldset {
+        gap: 16px;
+    }
+}

@@ -1,0 +1,178 @@
+-- RescueLink V1 Initial Database Schema
+-- Seven primary business tables
+
+CREATE TABLE users (
+    id BIGINT NOT NULL AUTO_INCREMENT,
+    full_name VARCHAR(100) NOT NULL,
+    email VARCHAR(150) NOT NULL,
+    phone VARCHAR(20) NOT NULL,
+    password_hash VARCHAR(255) NOT NULL,
+    role VARCHAR(20) NOT NULL,
+    account_status VARCHAR(20) NOT NULL DEFAULT 'ACTIVE',
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    PRIMARY KEY (id),
+    CONSTRAINT uk_users_email UNIQUE (email),
+    CONSTRAINT uk_users_phone UNIQUE (phone),
+    CONSTRAINT chk_users_role CHECK (role IN ('CUSTOMER','MECHANIC','ADMIN')),
+    CONSTRAINT chk_users_status CHECK (account_status IN ('ACTIVE','SUSPENDED','DISABLED')),
+    INDEX idx_users_role_status (role, account_status)
+) ENGINE=InnoDB;
+
+CREATE TABLE service_provider_profiles (
+    id BIGINT NOT NULL AUTO_INCREMENT,
+    user_id BIGINT NOT NULL,
+    business_name VARCHAR(150) NOT NULL,
+    experience_years INT NOT NULL DEFAULT 0,
+    supported_services JSON NOT NULL,
+    supported_vehicles JSON NOT NULL,
+    verification_status VARCHAR(20) NOT NULL DEFAULT 'PENDING',
+    availability_status VARCHAR(20) NOT NULL DEFAULT 'OFFLINE',
+    latitude DECIMAL(10,7) NULL,
+    longitude DECIMAL(10,7) NULL,
+    service_radius_km DECIMAL(6,2) NOT NULL,
+    last_location_at DATETIME NULL,
+    version BIGINT NOT NULL DEFAULT 0,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    PRIMARY KEY (id),
+    CONSTRAINT uk_provider_user UNIQUE (user_id),
+    CONSTRAINT fk_provider_user FOREIGN KEY (user_id) REFERENCES users(id),
+    CONSTRAINT chk_provider_experience CHECK (experience_years >= 0),
+    CONSTRAINT chk_provider_radius CHECK (service_radius_km > 0),
+    CONSTRAINT chk_provider_lat CHECK (latitude BETWEEN -90 AND 90),
+    CONSTRAINT chk_provider_lon CHECK (longitude BETWEEN -180 AND 180),
+    CONSTRAINT chk_provider_coordinates CHECK ((
+        latitude IS NULL AND longitude IS NULL
+    ) OR (
+        latitude IS NOT NULL AND longitude IS NOT NULL
+    )),
+    CONSTRAINT chk_provider_services CHECK (JSON_TYPE(supported_services) = 'ARRAY'),
+    CONSTRAINT chk_provider_vehicles CHECK (JSON_TYPE(supported_vehicles) = 'ARRAY'),
+    CONSTRAINT chk_provider_verification CHECK (verification_status IN ('PENDING','APPROVED','REJECTED')),
+    CONSTRAINT chk_provider_availability CHECK (availability_status IN ('AVAILABLE','BUSY','OFFLINE')),
+    INDEX idx_provider_matching (verification_status, availability_status, last_location_at),
+    INDEX idx_provider_coordinates (latitude, longitude)
+) ENGINE=InnoDB;
+
+CREATE TABLE assistance_requests (
+    id BIGINT NOT NULL AUTO_INCREMENT,
+    request_reference VARCHAR(50) NOT NULL,
+    customer_id BIGINT NOT NULL,
+    vehicle_type VARCHAR(30) NOT NULL,
+    vehicle_number VARCHAR(20) NULL,
+    service_type VARCHAR(40) NOT NULL,
+    description TEXT NOT NULL,
+    latitude DECIMAL(10,7) NOT NULL,
+    longitude DECIMAL(10,7) NOT NULL,
+    address VARCHAR(255) NULL,
+    search_radius_km DECIMAL(6,2) NOT NULL,
+    estimated_cost DECIMAL(10,2) NOT NULL,
+    status VARCHAR(30) NOT NULL DEFAULT 'SEARCHING',
+    cancellation_reason VARCHAR(255) NULL,
+    expires_at DATETIME NOT NULL,
+    version BIGINT NOT NULL DEFAULT 0,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    PRIMARY KEY (id),
+    CONSTRAINT uk_request_reference UNIQUE (request_reference),
+    CONSTRAINT fk_request_customer FOREIGN KEY (customer_id) REFERENCES users(id),
+    CONSTRAINT chk_request_lat CHECK (latitude BETWEEN -90 AND 90),
+    CONSTRAINT chk_request_lon CHECK (longitude BETWEEN -180 AND 180),
+    CONSTRAINT chk_request_radius CHECK (search_radius_km > 0),
+    CONSTRAINT chk_request_cost CHECK (estimated_cost >= 0),
+    CONSTRAINT chk_request_vehicle CHECK (vehicle_type IN ('BIKE','SCOOTER','CAR','SUV','VAN')),
+    CONSTRAINT chk_request_service CHECK (service_type IN ('TYRE_PUNCTURE','BATTERY_JUMPSTART','FUEL_ASSISTANCE','ENGINE_BREAKDOWN','TOWING','MINOR_REPAIR')),
+    CONSTRAINT chk_request_status CHECK (status IN ('SEARCHING','ASSIGNED','COMPLETED','CANCELLED','EXPIRED')),
+    INDEX idx_request_customer_status (customer_id, status),
+    INDEX idx_request_expiration (status, expires_at),
+    INDEX idx_request_created (created_at)
+) ENGINE=InnoDB;
+
+CREATE TABLE service_assignments (
+    id BIGINT NOT NULL AUTO_INCREMENT,
+    request_id BIGINT NOT NULL,
+    mechanic_id BIGINT NOT NULL,
+    status VARCHAR(30) NOT NULL DEFAULT 'ACCEPTED',
+    distance_km DECIMAL(8,2) NOT NULL,
+    estimated_arrival_minutes INT NOT NULL,
+    estimated_cost DECIMAL(10,2) NOT NULL,
+    final_cost DECIMAL(10,2) NULL,
+    service_notes TEXT NULL,
+    accepted_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    started_at DATETIME NULL,
+    arrived_at DATETIME NULL,
+    work_started_at DATETIME NULL,
+    work_completed_at DATETIME NULL,
+    completed_at DATETIME NULL,
+    cancelled_at DATETIME NULL,
+    version BIGINT NOT NULL DEFAULT 0,
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    PRIMARY KEY (id),
+    CONSTRAINT uk_assignment_request UNIQUE (request_id),
+    CONSTRAINT fk_assignment_request FOREIGN KEY (request_id) REFERENCES assistance_requests(id),
+    CONSTRAINT fk_assignment_mechanic FOREIGN KEY (mechanic_id) REFERENCES service_provider_profiles(id),
+    CONSTRAINT chk_assignment_distance CHECK (distance_km >= 0),
+    CONSTRAINT chk_assignment_eta CHECK (estimated_arrival_minutes >= 0),
+    CONSTRAINT chk_assignment_estimated_cost CHECK (estimated_cost >= 0),
+    CONSTRAINT chk_assignment_final_cost CHECK (final_cost >= 0),
+    CONSTRAINT chk_assignment_status CHECK (status IN ('ACCEPTED','EN_ROUTE','ARRIVED','IN_PROGRESS','AWAITING_CONFIRMATION','COMPLETED','CANCELLED')),
+    INDEX idx_assignment_mechanic_status (mechanic_id, status),
+    INDEX idx_assignment_status (status, accepted_at)
+) ENGINE=InnoDB;
+
+CREATE TABLE location_updates (
+    id BIGINT NOT NULL AUTO_INCREMENT,
+    assignment_id BIGINT NOT NULL,
+    mechanic_id BIGINT NOT NULL,
+    latitude DECIMAL(10,7) NOT NULL,
+    longitude DECIMAL(10,7) NOT NULL,
+    accuracy_meters DECIMAL(8,2) NULL,
+    recorded_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (id),
+    CONSTRAINT fk_location_assignment FOREIGN KEY (assignment_id) REFERENCES service_assignments(id),
+    CONSTRAINT fk_location_mechanic FOREIGN KEY (mechanic_id) REFERENCES service_provider_profiles(id),
+    CONSTRAINT chk_location_lat CHECK (latitude BETWEEN -90 AND 90),
+    CONSTRAINT chk_location_lon CHECK (longitude BETWEEN -180 AND 180),
+    CONSTRAINT chk_location_accuracy CHECK (accuracy_meters >= 0),
+    INDEX idx_location_assignment_time (assignment_id, recorded_at),
+    INDEX idx_location_recorded (recorded_at)
+) ENGINE=InnoDB;
+
+CREATE TABLE messages (
+    id BIGINT NOT NULL AUTO_INCREMENT,
+    assignment_id BIGINT NOT NULL,
+    sender_id BIGINT NOT NULL,
+    receiver_id BIGINT NOT NULL,
+    client_message_id VARCHAR(64) NOT NULL,
+    content TEXT NOT NULL,
+    message_type VARCHAR(20) NOT NULL DEFAULT 'TEXT',
+    is_read BOOLEAN NOT NULL DEFAULT FALSE,
+    sent_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    read_at DATETIME NULL,
+    PRIMARY KEY (id),
+    CONSTRAINT uk_message_client UNIQUE (sender_id, client_message_id),
+    CONSTRAINT fk_message_assignment FOREIGN KEY (assignment_id) REFERENCES service_assignments(id),
+    CONSTRAINT fk_message_sender FOREIGN KEY (sender_id) REFERENCES users(id),
+    CONSTRAINT fk_message_receiver FOREIGN KEY (receiver_id) REFERENCES users(id),
+    CONSTRAINT chk_message_type CHECK (message_type IN ('TEXT','SYSTEM')),
+    INDEX idx_message_assignment_time (assignment_id, sent_at, id),
+    INDEX idx_message_receiver_read (receiver_id, is_read)
+) ENGINE=InnoDB;
+
+CREATE TABLE reviews (
+    id BIGINT NOT NULL AUTO_INCREMENT,
+    assignment_id BIGINT NOT NULL,
+    customer_id BIGINT NOT NULL,
+    mechanic_id BIGINT NOT NULL,
+    rating INT NOT NULL,
+    comment TEXT NULL,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (id),
+    CONSTRAINT uk_review_assignment UNIQUE (assignment_id),
+    CONSTRAINT fk_review_assignment FOREIGN KEY (assignment_id) REFERENCES service_assignments(id),
+    CONSTRAINT fk_review_customer FOREIGN KEY (customer_id) REFERENCES users(id),
+    CONSTRAINT fk_review_mechanic FOREIGN KEY (mechanic_id) REFERENCES service_provider_profiles(id),
+    CONSTRAINT chk_review_rating CHECK (rating BETWEEN 1 AND 5),
+    INDEX idx_review_mechanic_time (mechanic_id, created_at)
+) ENGINE=InnoDB;
