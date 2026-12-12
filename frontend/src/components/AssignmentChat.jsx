@@ -1,3 +1,4 @@
+import { MessageCircle, Send, Check, CheckCheck, Clock3 } from "lucide-react";
 import {
     useEffect,
     useRef,
@@ -283,6 +284,12 @@ export default function AssignmentChat({ assignment }) {
 
             <header className="chat-header">
 
+            <div className="chat-person">
+
+                <div className="chat-avatar">
+                    <MessageCircle size={24} />
+                </div>
+
                 <div>
 
                     <h3>Private Chat</h3>
@@ -292,6 +299,8 @@ export default function AssignmentChat({ assignment }) {
                     </small>
 
                 </div>
+
+            </div>
 
                 <span className={
                     connected
@@ -313,7 +322,11 @@ export default function AssignmentChat({ assignment }) {
                 </div>
             )}
 
-            <div className="chat-messages">
+            <div
+            className="chat-messages"
+            role="log"
+            aria-label="Assignment messages"
+        >
 
                 {hasMore && (
 
@@ -336,6 +349,8 @@ export default function AssignmentChat({ assignment }) {
                 {!loading && messages.length === 0 && (
 
                     <div className="chat-empty">
+            <MessageCircle size={40} />
+        
 
                         <h4>Start a conversation</h4>
 
@@ -391,10 +406,17 @@ export default function AssignmentChat({ assignment }) {
                                     )}
 
                                     {mine && (
-                                        message.read
-                                            ? " · Read"
-                                            : " · Sent"
-                                    )}
+            message.read
+                ? <CheckCheck
+                    size={15}
+                    className="chat-read"
+                    aria-label="Read"
+                  />
+                : <Check
+                    size={15}
+                    aria-label="Sent"
+                  />
+        )}
 
                                 </small>
 
@@ -413,7 +435,8 @@ export default function AssignmentChat({ assignment }) {
                             <p>{pending.content}</p>
 
                             <small>
-                                Awaiting confirmation
+                                <Clock3 size={13} />
+        Awaiting confirmation
                             </small>
 
                             <button
@@ -463,8 +486,9 @@ export default function AssignmentChat({ assignment }) {
                 <button
 
                     type="submit"
-
-                    disabled={
+        aria-label="Send message"
+        title="Send message"
+        disabled={
                         !connected ||
                         closed ||
                         !!pending ||
@@ -472,10 +496,14 @@ export default function AssignmentChat({ assignment }) {
                     }
 
                 >
-                    Send
-                </button>
+            <Send size={21} />
+        </button>
 
             </form>
+
+        <div className="chat-privacy">
+            Private assignment conversation
+        </div>
 
         </section>
     );

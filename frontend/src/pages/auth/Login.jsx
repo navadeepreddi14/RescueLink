@@ -1,12 +1,38 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+
+import {
+    Link,
+    useNavigate
+} from "react-router-dom";
+
+import {
+    Mail,
+    LockKeyhole,
+    Eye,
+    EyeOff,
+    ArrowRight,
+    AlertCircle,
+    LoaderCircle,
+    ShieldCheck
+} from "lucide-react";
+
+import {
+    motion,
+    AnimatePresence
+} from "motion/react";
+
 import useAuth from "../../hooks/useAuth";
+
 import { getApiError } from "../../utils/apiError";
+
 import { getDashboardPath } from "../../utils/roleRoutes";
+
+import AuthLayout from "../../layouts/AuthLayout";
 
 export default function Login() {
 
     const navigate = useNavigate();
+
     const { login } = useAuth();
 
     const [form, setForm] = useState({
@@ -15,10 +41,14 @@ export default function Login() {
     });
 
     const [error, setError] = useState("");
+
     const [loading, setLoading] = useState(false);
-    const [showPassword, setShowPassword] = useState(false);
+
+    const [showPassword, setShowPassword] =
+        useState(false);
 
     function handleChange(event) {
+
         const { name, value } = event.target;
 
         setForm(previous => ({
@@ -32,6 +62,10 @@ export default function Login() {
     async function handleSubmit(event) {
 
         event.preventDefault();
+
+        if (loading) {
+            return;
+        }
 
         setLoading(true);
         setError("");
@@ -50,146 +84,197 @@ export default function Login() {
 
         } catch (error) {
 
-            setError(getApiError(error, "Login failed."));
+            setError(
+                getApiError(error, "Login failed.")
+            );
 
         } finally {
 
             setLoading(false);
+
         }
     }
 
     return (
-        <div className="auth-page">
 
-            <section className="auth-banner">
+        <AuthLayout
+            mode="login"
+            title="Sign in to RescueLink"
+            subtitle="Enter your credentials to access your account."
+        >
 
-                <div className="brand">
-                    Rescue<span>Link</span>
-                </div>
+            <AnimatePresence>
 
-                <div className="banner-content">
-                    <span className="eyebrow">
-                        ROADSIDE ASSISTANCE PLATFORM
-                    </span>
+                {error && (
 
-                    <h1>
-                        Never stranded.
-                        <br />
-                        Always connected.
-                    </h1>
+                    <motion.div
+                        className="pa-error"
+                        role="alert"
+                        initial={{ opacity: 0, y: -8 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0 }}
+                    >
 
-                    <p>
-                        Connecting customers with nearby
-                        mechanics through a secure,
-                        real-time assistance platform.
-                    </p>
+                        <AlertCircle size={20} />
 
-                    <div className="feature-list">
-                        <div>01 — Nearby mechanic discovery</div>
-                        <div>02 — Real-time assistance tracking</div>
-                        <div>03 — Secure communication</div>
+                        <span>{error}</span>
+
+                    </motion.div>
+
+                )}
+
+            </AnimatePresence>
+
+            <form
+                className="pa-form"
+                onSubmit={handleSubmit}
+                aria-busy={loading}
+            >
+
+                {/* EMAIL */}
+
+                <div className="pa-field">
+
+                    <label htmlFor="email">
+                        Email address
+                    </label>
+
+                    <div className="pa-input">
+
+                        <Mail size={20} />
+
+                        <input
+                            id="email"
+                            name="email"
+                            type="email"
+                            value={form.email}
+                            onChange={handleChange}
+                            placeholder="you@example.com"
+                            autoComplete="email"
+                            maxLength={150}
+                            disabled={loading}
+                            required
+                        />
+
                     </div>
+
                 </div>
 
-                <small>
-                    RescueLink — Educational Portfolio Project
-                </small>
+                {/* PASSWORD */}
 
-            </section>
+                <div className="pa-field">
 
-            <section className="auth-panel">
+                    <label htmlFor="password">
+                        Password
+                    </label>
 
-                <div className="auth-card">
+                    <div className="pa-input">
 
-                    <span className="eyebrow">
-                        WELCOME BACK
-                    </span>
+                        <LockKeyhole size={20} />
 
-                    <h2>Sign in</h2>
-
-                    <p className="muted">
-                        Access your RescueLink account.
-                    </p>
-
-                    {error && (
-                        <div className="error-message" role="alert">
-                            {error}
-                        </div>
-                    )}
-
-                    <form onSubmit={handleSubmit}>
-
-                        <div className="form-group">
-                            <label htmlFor="email">
-                                Email address
-                            </label>
-
-                            <input
-                                id="email"
-                                type="email"
-                                name="email"
-                                value={form.email}
-                                onChange={handleChange}
-                                placeholder="you@example.com"
-                                autoComplete="email"
-                                maxLength={150}
-                                required
-                            />
-                        </div>
-
-                        <div className="form-group">
-
-                            <label htmlFor="password">
-                                Password
-                            </label>
-
-                            <div className="password-field">
-
-                                <input
-                                    id="password"
-                                    type={showPassword ? "text" : "password"}
-                                    name="password"
-                                    value={form.password}
-                                    onChange={handleChange}
-                                    autoComplete="current-password"
-                                    placeholder="Enter your password"
-                                    maxLength={72}
-                                    required
-                                />
-
-                                <button
-                                    type="button"
-                                    className="password-toggle"
-                                    onClick={() => setShowPassword(!showPassword)}
-                                >
-                                    {showPassword ? "Hide" : "Show"}
-                                </button>
-
-                            </div>
-
-                        </div>
+                        <input
+                            id="password"
+                            name="password"
+                            type={
+                                showPassword
+                                    ? "text"
+                                    : "password"
+                            }
+                            value={form.password}
+                            onChange={handleChange}
+                            placeholder="Enter your password"
+                            autoComplete="current-password"
+                            maxLength={72}
+                            disabled={loading}
+                            required
+                        />
 
                         <button
-                            className="primary-button"
-                            type="submit"
-                            disabled={loading}
+                            type="button"
+                            className="pa-password-toggle"
+                            aria-label={
+                                showPassword
+                                    ? "Hide password"
+                                    : "Show password"
+                            }
+                            onClick={() =>
+                                setShowPassword(value => !value)
+                            }
                         >
-                            {loading ? "Signing in..." : "Sign in"}
+
+                            {showPassword
+                                ? <EyeOff size={20} />
+                                : <Eye size={20} />}
+
                         </button>
 
-                    </form>
-
-                    <p className="auth-footer">
-                        Don't have an account?{" "}
-                        <Link to="/register">
-                            Create account
-                        </Link>
-                    </p>
+                    </div>
 
                 </div>
 
-            </section>
+                <button
+                    className="pa-submit"
+                    type="submit"
+                    disabled={loading}
+                >
 
-        </div>
+                    {loading ? (
+
+                        <>
+                            <LoaderCircle
+                                size={21}
+                                className="pa-spinner"
+                            />
+
+                            Signing in...
+                        </>
+
+                    ) : (
+
+                        <>
+                            Sign in
+
+                            <ArrowRight size={20} />
+                        </>
+
+                    )}
+
+                </button>
+
+            </form>
+
+            <div className="pa-divider">
+
+                <span />
+
+                NEW TO RESCUELINK?
+
+                <span />
+
+            </div>
+
+            <Link
+                to="/register"
+                className="pa-secondary-button"
+            >
+
+                Create your account
+
+                <ArrowRight size={18} />
+
+            </Link>
+
+            <div className="pa-security-note">
+
+                <ShieldCheck size={19} />
+
+                <span>
+                    Secure authentication and role-based access.
+                </span>
+
+            </div>
+
+        </AuthLayout>
+
     );
 }

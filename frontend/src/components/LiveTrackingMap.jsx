@@ -1,3 +1,5 @@
+import { Navigation } from "lucide-react";
+import "../styles/premium/tracking.css";
 import { useEffect, useState } from "react";
 
 import {
@@ -49,7 +51,7 @@ const mechanicIcon = L.divIcon({
 
     html: `
         <div style="
-            background:#ea580c;
+            background:#059669;
             color:white;
             border:3px solid white;
             border-radius:50%;
@@ -236,11 +238,22 @@ export default function LiveTrackingMap({ assignment }) {
     return (
 
         <section
-            className="rl-panel"
+            className="rl-panel tracking-panel"
             style={{ marginTop: 24 }}
         >
 
-            <h3>Live Mechanic Tracking</h3>
+            <div className="tracking-heading">
+
+            <div className="tracking-heading-icon">
+                <Navigation size={24} />
+            </div>
+
+            <div>
+                <h3>Live Mechanic Tracking</h3>
+                <p>Follow the latest reported mechanic location</p>
+            </div>
+
+        </div>
 
             <p>
 
@@ -250,46 +263,43 @@ export default function LiveTrackingMap({ assignment }) {
 
             </p>
 
-            {error && <p>{error}</p>}
+            {error && <p className="tracking-error" role="alert">{error}</p>}
 
-            {mechanic ? (
+            <div className="tracking-metrics">
 
-                <>
+            <div className="tracking-metric">
 
-                    <p>
+                <span>Straight-line distance</span>
 
-                        Straight-line distance:{" "}
+                <strong>
+                    {mechanic
+                        ? calculateDistance(customer, mechanic).toFixed(2) + " km"
+                        : "--"}
+                </strong>
 
-                        <strong>
+                <small>Not driving distance</small>
 
-                            {calculateDistance(
-                                customer,
-                                mechanic
-                            ).toFixed(2)} km
+            </div>
 
-                        </strong>
+            <div className="tracking-metric">
 
-                    </p>
+                <span>Latest reported location</span>
 
-                    <small>
+                <strong className="tracking-date">
+                    {location
+                        ? new Date(location.recordedAt).toLocaleString()
+                        : "Waiting for location"}
+                </strong>
 
-                        Last update:{" "}
+                <small>
+                    {connected
+                        ? "WebSocket connected"
+                        : "Periodic refresh"}
+                </small>
 
-                        {new Date(
-                            location.recordedAt
-                        ).toLocaleString()}
+            </div>
 
-                    </small>
-
-                </>
-
-            ) : (
-
-                <p>
-                    Waiting for mechanic location...
-                </p>
-
-            )}
+        </div>
 
             <MapContainer
 
@@ -354,7 +364,7 @@ export default function LiveTrackingMap({ assignment }) {
 
                             pathOptions={{
 
-                                color: "#f97316",
+                                color: "#2563eb",
 
                                 dashArray: "8 10",
 
@@ -378,13 +388,24 @@ export default function LiveTrackingMap({ assignment }) {
 
             </MapContainer>
 
-            <small>
+            <div className="tracking-map-legend">
 
-                C — Customer · M — Mechanic.
-                Dashed line represents straight-line
-                distance, not a driving route.
+            <span>
+                <i className="tracking-customer-dot" />
+                Customer
+            </span>
 
-            </small>
+            <span>
+                <i className="tracking-mechanic-dot" />
+                Mechanic
+            </span>
+
+        </div>
+
+        <small className="tracking-note">
+            Dashed line represents straight-line distance,
+            not a driving route. Location may be delayed.
+        </small>
 
         </section>
     );

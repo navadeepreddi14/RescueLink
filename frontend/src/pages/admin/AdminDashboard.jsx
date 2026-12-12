@@ -1,3 +1,5 @@
+import AdminAnalytics from "../../components/charts/AdminAnalytics";
+import DashboardStats from "../../components/ui/DashboardStats";
 import { useEffect, useState } from "react";
 
 import useAuth from "../../hooks/useAuth";
@@ -17,6 +19,35 @@ export default function AdminDashboard() {
     const { user } = useAuth();
 
     const [tab, setTab] = useState("overview");
+
+        useEffect(() => {
+
+            function changeTab(event) {
+
+                const allowed = [
+                    "overview",
+                    "customers",
+                    "mechanics",
+                    "approvals"
+                ];
+
+                if (allowed.includes(event.detail)) {
+                    setTab(event.detail);
+                }
+            }
+
+            window.addEventListener(
+                "rescuelink:admin-tab",
+                changeTab
+            );
+
+            return () => window.removeEventListener(
+                "rescuelink:admin-tab",
+                changeTab
+            );
+
+        }, []);
+        
     const [stats, setStats] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
@@ -84,7 +115,7 @@ export default function AdminDashboard() {
 
         <div className="rl-dashboard admin-dashboard">
 
-            <header className="rl-hero">
+            <header className="rl-hero" id="overview">
 
                 <div>
 
@@ -150,26 +181,17 @@ export default function AdminDashboard() {
 
                     {loading && <p>Loading statistics...</p>}
 
-                    <div className="admin-stats-grid">
+                    <DashboardStats
+            items={cards.map(([label, value]) => ({
+                label,
+                value: error || loading ? "--" : value,
+                source: "Database"
+            }))}
+        />
 
-                        {cards.map(([label, value]) => (
-
-                            <div
-                                className="admin-stat-card"
-                                key={label}
-                            >
-
-                                <span>{label}</span>
-
-                                <strong>
-                                    {error ? "--" : value ?? "--"}
-                                </strong>
-
-                            </div>
-
-                        ))}
-
-                    </div>
+        {!loading && !error && stats && (
+            <AdminAnalytics stats={stats} />
+        )}
 
                 </section>
 

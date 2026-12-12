@@ -1,3 +1,5 @@
+import AssistanceSelector from "../../components/ui/AssistanceSelector";
+import DashboardStats from "../../components/ui/DashboardStats";
 import { useEffect, useState } from "react";
 
 import useAuth from "../../hooks/useAuth";
@@ -16,22 +18,9 @@ import {
 import "../../styles/MechanicProfile.css";
 import "../../styles/CustomerDashboard.css";
 
-const VEHICLES = [
-    "BIKE",
-    "SCOOTER",
-    "CAR",
-    "SUV",
-    "VAN"
-];
 
-const SERVICES = [
-    "TYRE_PUNCTURE",
-    "BATTERY_JUMPSTART",
-    "FUEL_ASSISTANCE",
-    "ENGINE_BREAKDOWN",
-    "TOWING",
-    "MINOR_REPAIR"
-];
+
+
 
 const INITIAL_FORM = {
     vehicleType: "BIKE",
@@ -406,7 +395,7 @@ export default function CustomerDashboard() {
 
         <div className="rl-dashboard">
 
-            <header className="rl-hero">
+            <header className="rl-hero" id="overview">
 
                 <div>
 
@@ -431,6 +420,36 @@ export default function CustomerDashboard() {
                 </button>
 
             </header>
+
+        {!loading && !loadFailed && (
+
+            <DashboardStats items={[
+                {
+                    label: "Recent Requests",
+                    value: history.length,
+                    source: "Loaded history"
+                },
+                {
+                    label: "Active Request",
+                    value: activeRequest ? 1 : 0,
+                    source: "Current"
+                },
+                {
+                    label: "Completed",
+                    value: history.filter(
+                        item => item.status === "COMPLETED"
+                    ).length,
+                    source: "Loaded history"
+                },
+                {
+                    label: "Eligible Mechanics",
+                    value: searched ? mechanics.length : "--",
+                    source: "Current search"
+                }
+            ]} />
+
+        )}
+        
 
             {error && (
                 <div className="rl-error">{error}</div>
@@ -553,56 +572,18 @@ export default function CustomerDashboard() {
 
                         <section className="rl-panel">
 
-                            <h2>1. Vehicle and Service</h2>
+                            <h2 id="assistance">Request Roadside Assistance</h2>
+
+        <AssistanceSelector
+            form={form}
+            onChange={handleChange}
+        />
 
                             <div className="rl-form-grid">
 
-                                <label className="rl-field">
+                                
 
-                                    Vehicle Type
-
-                                    <select
-                                        name="vehicleType"
-                                        value={form.vehicleType}
-                                        onChange={handleChange}
-                                    >
-
-                                        {VEHICLES.map(vehicle => (
-
-                                            <option key={vehicle}>
-                                                {vehicle}
-                                            </option>
-
-                                        ))}
-
-                                    </select>
-
-                                </label>
-
-                                <label className="rl-field">
-
-                                    Service Type
-
-                                    <select
-                                        name="serviceType"
-                                        value={form.serviceType}
-                                        onChange={handleChange}
-                                    >
-
-                                        {SERVICES.map(service => (
-
-                                            <option
-                                                key={service}
-                                                value={service}
-                                            >
-                                                {label(service)}
-                                            </option>
-
-                                        ))}
-
-                                    </select>
-
-                                </label>
+                                
 
                                 <label className="rl-field">
 
@@ -855,13 +836,15 @@ export default function CustomerDashboard() {
 
             {/* PHASE 7 - CUSTOMER ASSIGNMENT INTEGRATION */}
 
+            <div id="active-service">
             <CustomerAssignment />
+        </div>
 
             {/* REQUEST HISTORY */}
 
             <section className="rl-panel">
 
-                <h2>Request History</h2>
+                <h2 id="request-history">Request History</h2>
 
                 {history.length === 0 ? (
 

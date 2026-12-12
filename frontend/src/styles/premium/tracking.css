@@ -1,0 +1,157 @@
+.tracking-panel {
+    overflow: hidden;
+    border-radius: 20px !important;
+}
+
+.tracking-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.tracking-heading-icon {
+    display: grid;
+    place-items: center;
+    width: 47px;
+    height: 47px;
+    flex-shrink: 0;
+    border-radius: 14px;
+    background: #2563eb;
+    color: white;
+}
+
+.tracking-heading h3 {
+    font-size: 18px;
+    margin: 0;
+}
+
+.tracking-heading p {
+    color: var(--rl-muted);
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.tracking-metrics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+    margin: 18px 0;
+}
+
+.tracking-metric {
+    background: var(--rl-surface-alt);
+    border: 1px solid var(--rl-border);
+    border-radius: 14px;
+    padding: 18px;
+    min-width: 0;
+}
+
+.tracking-metric > span {
+    display: block;
+    font-size: 11px;
+    color: var(--rl-muted);
+    margin-bottom: 10px;
+}
+
+.tracking-metric strong {
+    display: block;
+    color: var(--rl-text);
+    font-size: 22px;
+    overflow-wrap: anywhere;
+}
+
+.tracking-metric small {
+    display: block;
+    margin-top: 8px;
+    color: var(--rl-muted);
+    font-size: 11px;
+}
+
+.tracking-metric .tracking-date {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.tracking-panel .leaflet-container {
+    border: 1px solid var(--rl-border);
+    border-radius: 16px !important;
+    z-index: 0;
+}
+
+.tracking-map-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 15px;
+    margin-top: 16px;
+    font-size: 12px;
+    color: var(--rl-muted);
+}
+
+.tracking-map-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.tracking-map-legend i {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+.tracking-customer-dot {
+    background: #2563eb;
+}
+
+.tracking-mechanic-dot {
+    background: #059669;
+}
+
+.tracking-note {
+    display: block;
+    margin-top: 12px;
+    color: var(--rl-muted);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.tracking-error {
+    padding: 13px;
+    border-radius: 10px;
+    background: #ef444415;
+    color: var(--rl-danger);
+    margin: 12px 0;
+}
+
+.tracking-connection {
+    color: var(--rl-muted);
+    font-size: 12px;
+}
+
+.tracking-gps-mode {
+    display: inline-block;
+    padding: 8px 13px;
+    margin: 10px 0;
+    border-radius: 20px;
+    background: #2563eb15;
+    color: var(--rl-text);
+    font-size: 12px;
+}
+
+.tracking-panel .rl-actions {
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+@media (max-width: 600px) {
+
+    .tracking-metrics {
+        grid-template-columns: 1fr;
+    }
+
+    .tracking-panel .leaflet-container {
+        height: 300px !important;
+    }
+}

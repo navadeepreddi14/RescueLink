@@ -1,0 +1,141 @@
+.analytics-section {
+    margin-top: 30px;
+}
+
+.analytics-section-title {
+    margin-bottom: 22px;
+}
+
+.analytics-section-title h2 {
+    font-size: 23px;
+    color: var(--rl-text);
+}
+
+.analytics-section-title p {
+    color: var(--rl-muted);
+    font-size: 13px;
+    line-height: 1.7;
+    margin-top: 8px;
+}
+
+.analytics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.analytics-card {
+    min-width: 0;
+    padding: 23px;
+    background: var(--rl-surface-alt);
+    border: 1px solid var(--rl-border);
+    border-radius: 19px;
+}
+
+.analytics-heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 22px;
+}
+
+.analytics-heading h3 {
+    font-size: 15px;
+    color: var(--rl-text);
+}
+
+.analytics-heading p {
+    color: var(--rl-muted);
+    font-size: 11px;
+    margin-top: 5px;
+    line-height: 1.6;
+}
+
+.analytics-icon {
+    display: grid;
+    place-items: center;
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+    background: #2563eb18;
+    color: #2563eb;
+    border-radius: 12px;
+}
+
+[data-theme="dark"] .analytics-icon {
+    color: #7dd3fc;
+}
+
+.analytics-donut {
+    position: relative;
+}
+
+.analytics-total {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.analytics-total strong {
+    color: var(--rl-text);
+    font-size: 30px;
+}
+
+.analytics-total small {
+    color: var(--rl-muted);
+    font-size: 12px;
+}
+
+.analytics-legend {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.analytics-legend > div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--rl-muted);
+}
+
+.analytics-legend strong {
+    margin-left: auto;
+    color: var(--rl-text);
+}
+
+.analytics-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+.analytics-empty {
+    display: grid;
+    place-items: center;
+    min-height: 230px;
+    color: var(--rl-muted);
+    font-size: 13px;
+}
+
+.analytics-card .recharts-default-tooltip {
+    background: var(--rl-surface) !important;
+    border: 1px solid var(--rl-border) !important;
+    border-radius: 10px;
+    color: var(--rl-text) !important;
+}
+
+.analytics-card .recharts-tooltip-item {
+    color: var(--rl-text) !important;
+}
+
+@media (max-width: 850px) {
+    .analytics-grid {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,3 +1,5 @@
+import { MapPin } from "lucide-react";
+import "../styles/premium/tracking.css";
 import {
     useEffect,
     useRef,
@@ -308,17 +310,26 @@ export default function MechanicLocationTracker({
     return (
 
         <section
-            className="rl-panel"
+            className="rl-panel tracking-panel"
             style={{ marginTop: 24 }}
         >
 
-            <h3>Location Sharing</h3>
+            <div className="tracking-heading">
 
-            <p>
+            <div className="tracking-heading-icon">
+                <MapPin size={24} />
+            </div>
 
-                Mode: <strong>{mode}</strong>
+            <div>
+                <h3>Location Sharing</h3>
+                <p>Share your position during active travel</p>
+            </div>
 
-            </p>
+        </div>
+
+            <div className="tracking-gps-mode">
+            Tracking mode: <strong>{mode}</strong>
+        </div>
 
             <p>
 
@@ -353,19 +364,21 @@ export default function MechanicLocationTracker({
 
             {position && (
 
-                <div>
+            <div className="tracking-metrics">
 
-                    <p>
-                        Latitude: {position.latitude}
-                    </p>
-
-                    <p>
-                        Longitude: {position.longitude}
-                    </p>
-
+                <div className="tracking-metric">
+                    <span>Latitude</span>
+                    <strong>{position.latitude}</strong>
                 </div>
 
-            )}
+                <div className="tracking-metric">
+                    <span>Longitude</span>
+                    <strong>{position.longitude}</strong>
+                </div>
+
+            </div>
+
+        )}
 
             <div className="rl-actions">
 

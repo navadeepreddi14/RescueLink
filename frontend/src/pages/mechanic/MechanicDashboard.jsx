@@ -1,3 +1,4 @@
+import DashboardStats from "../../components/ui/DashboardStats";
 import {
     useEffect,
     useState,
@@ -605,7 +606,7 @@ export default function MechanicDashboard() {
 
             {/* DASHBOARD HERO */}
 
-            <section className="rl-hero">
+            <section className="rl-hero" id="overview">
 
                 <div>
 
@@ -664,7 +665,7 @@ export default function MechanicDashboard() {
 
                 <section className="rl-panel">
 
-                    <h2>Create Mechanic Profile</h2>
+                    <h2 id="professional-profile">Create Mechanic Profile</h2>
 
                     <p>
 
@@ -708,65 +709,28 @@ export default function MechanicDashboard() {
 
                     {/* PROFILE STATISTICS */}
 
-                    <section className="rl-stat-grid">
-
-                        <div className="rl-panel">
-
-                            <p>Verification Status</p>
-
-                            <h3>
-
-                                {formatText(
-                                    profile.verificationStatus
-                                )}
-
-                            </h3>
-
-                        </div>
-
-                        <div className="rl-panel">
-
-                            <p>Availability Status</p>
-
-                            <h3>
-
-                                {formatText(
-                                    profile.availabilityStatus
-                                )}
-
-                            </h3>
-
-                        </div>
-
-                        <div className="rl-panel">
-
-                            <p>Experience</p>
-
-                            <h3>
-
-                                {profile.experienceYears}
-
-                                {" "}Years
-
-                            </h3>
-
-                        </div>
-
-                        <div className="rl-panel">
-
-                            <p>Service Radius</p>
-
-                            <h3>
-
-                                {profile.serviceRadiusKm}
-
-                                {" "}km
-
-                            </h3>
-
-                        </div>
-
-                    </section>
+                    <DashboardStats items={[
+            {
+                label: "Verification",
+                value: formatText(profile.verificationStatus),
+                source: "Profile"
+            },
+            {
+                label: "Availability",
+                value: formatText(profile.availabilityStatus),
+                source: "Current"
+            },
+            {
+                label: "Experience",
+                value: profile.experienceYears + " Years",
+                source: "Profile"
+            },
+            {
+                label: "Service Radius",
+                value: profile.serviceRadiusKm + " km",
+                source: "Profile"
+            }
+        ]} />
 
 
                     {/* VERIFICATION NOTIFICATIONS */}
@@ -826,7 +790,7 @@ export default function MechanicDashboard() {
 
                         <div className="history-heading">
 
-                            <h2>Professional Profile</h2>
+                            <h2 id="professional-profile">Professional Profile</h2>
 
                             <div className="rl-actions">
 
@@ -1002,7 +966,7 @@ export default function MechanicDashboard() {
 
                     <section className="rl-panel">
 
-                        <h2>Availability Management</h2>
+                        <h2 id="availability">Availability Management</h2>
 
                         <p>
 
@@ -1126,7 +1090,7 @@ export default function MechanicDashboard() {
 
                     <section className="rl-panel">
 
-                        <h2>Current Service Location</h2>
+                        <h2 id="service-location">Current Service Location</h2>
 
                         <p>
 
@@ -1290,16 +1254,18 @@ export default function MechanicDashboard() {
 
                     {/* PHASE 7, 8, 9 AND 10 */}
 
-                    <MechanicRequests
-
-                        onAssignmentAccepted={loadProfile}
-
-                    />
+                    <div id="incoming-requests">
+            <MechanicRequests
+                onAssignmentAccepted={loadProfile}
+            />
+        </div>
 
 
                     {/* PHASE 10 - SERVICE HISTORY */}
 
-                    <ServiceHistory />
+                    <div id="service-history">
+            <ServiceHistory />
+        </div>
 
                 </>
 
