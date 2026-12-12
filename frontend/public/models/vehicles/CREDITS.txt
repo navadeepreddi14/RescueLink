@@ -1,0 +1,47 @@
+RescueLink Vehicle Assets
+
+Model: Car Concept
+Creator: Eric Chadwick
+Copyright: 2024 Darmstadt Graphics Group GmbH
+License: Creative Commons Attribution 4.0 International
+
+Source:
+https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept
+
+License:
+https://creativecommons.org/licenses/by/4.0/
+
+Model displayed using Three.js and React Three Fiber.
+Khronos logos and trademarks have separate rights.
+Review trademark conditions before public distribution.
+
+File: bike.glb
+Model: Blue Sport Bike Motorcycle
+Provider: Mint
+License: CC0 1.0
+Source: https://cdn.mint.gg/owned-artifacts/c62db39976cd79e537ecdf6b3fce45a1962b745bfde63c0c7798c9033be2aa16
+Catalog: https://raw.githubusercontent.com/mintdotgg/free-3d-models/main/catalog.json
+
+
+File: scooter.glb
+Model: Modern Commuter Scooter
+Provider: Mint
+License: CC0 1.0
+Source: https://cdn.mint.gg/owned-artifacts/9175091914bbfeb6484be5e96e857476943ecccbfd6f859c87227824c283a28a
+Catalog: https://raw.githubusercontent.com/mintdotgg/free-3d-models/main/catalog.json
+
+
+File: suv.glb
+Model: Black SUV
+Provider: Mint
+License: CC0 1.0
+Source: https://cdn.mint.gg/owned-artifacts/888cbe2c9ab99868c0c5ee4f7e2a43b6dc75972c53bccf013422f2a2be323089
+Catalog: https://raw.githubusercontent.com/mintdotgg/free-3d-models/main/catalog.json
+
+
+File: van.glb
+Model: White Delivery Van
+Provider: Mint
+License: CC0 1.0
+Source: https://cdn.mint.gg/owned-artifacts/13f1d50ed2dc15df034427f87b2e335bdf67714e76a624e145fe125394d1286a
+Catalog: https://raw.githubusercontent.com/mintdotgg/free-3d-models/main/catalog.json
