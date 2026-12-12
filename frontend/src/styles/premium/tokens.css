@@ -1,0 +1,99 @@
+/* RESCUELINK V2.0 — PREMIUM DESIGN TOKENS */
+
+:root {
+    color-scheme: light;
+
+    --rl-primary: #2563eb;
+    --rl-primary-hover: #1d4ed8;
+    --rl-accent: #38bdf8;
+
+    --rl-bg: #f1f5f9;
+    --rl-surface: #ffffff;
+    --rl-surface-alt: #f8fafc;
+    --rl-surface-hover: #eaf0f8;
+
+    --rl-text: #0f172a;
+    --rl-muted: #64748b;
+    --rl-border: #dce4ef;
+
+    --rl-success: #047857;
+    --rl-danger: #dc2626;
+    --rl-warning: #b45309;
+
+    --rl-navy: #080f1c;
+    --rl-navy-light: #142238;
+
+    --rl-radius-sm: 8px;
+    --rl-radius-md: 14px;
+    --rl-radius-lg: 20px;
+    --rl-radius-xl: 28px;
+
+    --rl-shadow-sm:
+        0 2px 8px rgba(15, 23, 42, 0.05);
+
+    --rl-shadow-md:
+        0 12px 35px rgba(15, 23, 42, 0.08);
+
+    --rl-shadow-lg:
+        0 24px 65px rgba(15, 23, 42, 0.14);
+
+    --rl-transition: 220ms ease;
+
+    --rl-gradient:
+        linear-gradient(135deg, #2563eb, #1d4ed8);
+
+    --rl-hero-gradient:
+        linear-gradient(
+            135deg,
+            #080f1c,
+            #142238,
+            #172f50
+        );
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+
+    --rl-bg: #080f1c;
+    --rl-surface: #111c2e;
+    --rl-surface-alt: #172338;
+    --rl-surface-hover: #1e304a;
+
+    --rl-text: #f1f5f9;
+    --rl-muted: #a4b4ca;
+    --rl-border: #2a3b53;
+
+    --rl-success: #34d399;
+    --rl-danger: #f87171;
+    --rl-warning: #fbbf24;
+
+    --rl-shadow-sm:
+        0 2px 8px rgba(0, 0, 0, 0.15);
+
+    --rl-shadow-md:
+        0 12px 35px rgba(0, 0, 0, 0.22);
+
+    --rl-shadow-lg:
+        0 24px 65px rgba(0, 0, 0, 0.35);
+}
+
+/* Compatibility with existing RescueLink CSS */
+
+:root[data-theme] {
+    --navy: var(--rl-navy);
+    --navy-light: var(--rl-navy-light);
+
+    --orange: var(--rl-primary);
+    --orange-dark: var(--rl-primary-hover);
+    --orange-light: var(--rl-surface-hover);
+
+    --background: var(--rl-bg);
+    --white: var(--rl-surface);
+    --text: var(--rl-text);
+    --muted: var(--rl-muted);
+    --border: var(--rl-border);
+
+    --green: var(--rl-success);
+    --danger: var(--rl-danger);
+    --radius: var(--rl-radius-md);
+}

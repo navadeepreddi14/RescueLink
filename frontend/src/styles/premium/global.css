@@ -1,0 +1,210 @@
+/* RESCUELINK V2.0 — GLOBAL STYLING */
+
+:root[data-theme] {
+    background: var(--rl-bg);
+    color: var(--rl-text);
+}
+
+body {
+    background: var(--rl-bg);
+    color: var(--rl-text);
+    font-family:
+        Inter,
+        "Segoe UI",
+        Arial,
+        sans-serif;
+    transition:
+        background-color var(--rl-transition),
+        color var(--rl-transition);
+}
+
+::selection {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+:root[data-theme] :is(
+    button,
+    a,
+    input,
+    select,
+    textarea
+):focus-visible {
+    outline: 3px solid #38bdf8;
+    outline-offset: 3px;
+}
+
+:root[data-theme] :is(
+    .auth-panel,
+    .topbar,
+    .panel,
+    .feature-card,
+    .message-card,
+    .rl-panel,
+    .rl-review-card
+) {
+    background: var(--rl-surface);
+    color: var(--rl-text);
+    border-color: var(--rl-border);
+}
+
+:root[data-theme] :is(
+    .panel,
+    .rl-panel,
+    .feature-card,
+    .rl-review-card
+) {
+    border-radius: var(--rl-radius-lg);
+    box-shadow: var(--rl-shadow-sm);
+}
+
+:root[data-theme] :is(
+    .muted,
+    .rl-muted,
+    .section-heading p,
+    .detail span
+) {
+    color: var(--rl-muted);
+}
+
+:root[data-theme] :is(
+    .form-group input,
+    .rl-field input,
+    .rl-field select,
+    .rl-field textarea
+) {
+    background: var(--rl-surface-alt);
+    color: var(--rl-text);
+    border: 1px solid var(--rl-border);
+    border-radius: var(--rl-radius-sm);
+    transition:
+        border-color var(--rl-transition),
+        box-shadow var(--rl-transition);
+}
+
+:root[data-theme] :is(
+    .form-group input,
+    .rl-field input,
+    .rl-field select,
+    .rl-field textarea
+):focus {
+    border-color: var(--rl-primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    outline: none;
+}
+
+:root[data-theme] .primary-button {
+    background: var(--rl-gradient);
+    color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.2);
+    transition:
+        transform var(--rl-transition),
+        box-shadow var(--rl-transition);
+}
+
+:root[data-theme] .primary-button:hover:not(:disabled) {
+    background: var(--rl-primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 25px rgba(37, 99, 235, 0.28);
+}
+
+:root[data-theme] :is(
+    .auth-banner,
+    .welcome-banner,
+    .rl-hero
+) {
+    background: var(--rl-hero-gradient);
+    color: #ffffff;
+}
+
+:root[data-theme] :is(
+    .auth-banner .eyebrow,
+    .welcome-banner .eyebrow,
+    .rl-hero .rl-eyebrow
+) {
+    color: #7dd3fc;
+}
+
+:root[data-theme] .brand span {
+    color: #38bdf8;
+}
+
+:root[data-theme] .role-option {
+    background: var(--rl-surface-alt);
+    color: var(--rl-text);
+    border-color: var(--rl-border);
+}
+
+:root[data-theme] .role-option.selected {
+    background: var(--rl-surface-hover);
+    border-color: var(--rl-primary);
+}
+
+:root[data-theme] .sidebar {
+    background: linear-gradient(
+        180deg,
+        #080f1c,
+        #101d32
+    );
+    border-right: 1px solid #22324a;
+}
+
+:root[data-theme] .nav-link.active {
+    background: rgba(37, 99, 235, 0.2);
+    border-left-color: #38bdf8;
+}
+
+:root[data-theme] .avatar {
+    background: var(--rl-gradient);
+}
+
+:root[data-theme] .customer-table {
+    color: var(--rl-text);
+}
+
+:root[data-theme] .customer-table th {
+    background: var(--rl-surface-alt);
+    color: var(--rl-muted);
+}
+
+:root[data-theme] .customer-table td {
+    border-color: var(--rl-border);
+}
+
+:root[data-theme] .assignment-chat {
+    background: #0b1424;
+    border-color: #263952;
+    border-radius: 20px;
+    box-shadow: var(--rl-shadow-md);
+}
+
+:root[data-theme] .chat-header {
+    background: #142238;
+    border-color: #263952;
+}
+
+:root[data-theme] .chat-mine .chat-bubble {
+    background: #1d4ed8;
+}
+
+:root[data-theme] .chat-bubble strong {
+    color: #bae6fd;
+}
+
+:root[data-theme] .chat-input-area button {
+    background: #2563eb;
+}
+
+:root[data-theme] .chat-load {
+    color: #7dd3fc;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body,
+    .primary-button,
+    .rl-theme-toggle {
+        transition: none !important;
+        animation: none !important;
+    }
+}

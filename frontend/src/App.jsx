@@ -9,6 +9,7 @@ import { AuthProvider } from "./context/AuthContext";
 
 import ProtectedRoute from "./routes/ProtectedRoute";
 import PublicRoute from "./routes/PublicRoute";
+import LandingPage from "./pages/public/LandingPage";
 
 import DashboardLayout from "./layouts/DashboardLayout";
 
@@ -34,10 +35,7 @@ export default function App() {
 
                 <Routes>
 
-                    <Route
-                        path="/"
-                        element={<Navigate to="/login" replace />}
-                    />
+                  <Route path="/" element={<LandingPage />} />
 
                     <Route element={<PublicRoute />}>
 

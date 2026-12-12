@@ -1,0 +1,137 @@
+/* RESCUELINK — PREMIUM UI COMPONENTS */
+
+.rl-theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+
+    background: var(--rl-surface-alt);
+    color: var(--rl-text);
+
+    border: 1px solid var(--rl-border);
+    border-radius: 12px;
+
+    cursor: pointer;
+
+    transition:
+        background var(--rl-transition),
+        transform var(--rl-transition);
+}
+
+.rl-theme-toggle:hover {
+    background: var(--rl-surface-hover);
+    transform: translateY(-2px);
+}
+
+.rl-theme-floating {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 1100;
+}
+
+.rl-premium-card {
+    padding: 24px;
+
+    background: var(--rl-surface);
+    color: var(--rl-text);
+
+    border: 1px solid var(--rl-border);
+    border-radius: var(--rl-radius-lg);
+
+    box-shadow: var(--rl-shadow-md);
+}
+
+.rl-premium-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    min-height: 46px;
+    padding: 12px 22px;
+
+    background: var(--rl-gradient);
+    color: #ffffff;
+
+    border: none;
+    border-radius: 12px;
+
+    font-weight: 600;
+    cursor: pointer;
+
+    transition:
+        transform var(--rl-transition),
+        box-shadow var(--rl-transition);
+}
+
+.rl-premium-button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(37, 99, 235, 0.25);
+}
+
+.rl-premium-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.rl-premium-spinner {
+    width: 26px;
+    height: 26px;
+
+    border: 3px solid var(--rl-border);
+    border-top-color: var(--rl-primary);
+    border-radius: 50%;
+
+    animation: rl-spin 800ms linear infinite;
+}
+
+@keyframes rl-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.rl-premium-fade {
+    animation: rl-fade-in 400ms ease both;
+}
+
+@keyframes rl-fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 600px) {
+
+    .rl-premium-card {
+        padding: 16px;
+    }
+
+    .rl-theme-floating {
+        top: 12px;
+        right: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .rl-premium-fade {
+        animation: none;
+    }
+
+    .rl-premium-button,
+    .rl-theme-toggle {
+        transition: none;
+    }
+}
