@@ -1,0 +1,55 @@
+File: mechanic.glb
+Model: Auto Mechanic Character
+Provider: Mint
+Source: https://cdn.mint.gg/owned-artifacts/7c51d29f645306b2ca4e3b736fb069bd54c650873c0419fb5510ba631ecf1237
+Catalog: https://raw.githubusercontent.com/mintdotgg/free-3d-models/main/catalog.json
+License: Verify catalog CC0 terms
+
+File: female-mechanic.glb
+Model: Female Mechanic
+Provider: Mint
+Source: https://cdn.mint.gg/owned-artifacts/35af4b80a9ecba0acbd7af9deda4f20486b9558d2639273c69dd95d68b9d9014
+Catalog: https://raw.githubusercontent.com/mintdotgg/free-3d-models/main/catalog.json
+License: Verify catalog CC0 terms
+
+File: pit-mechanic.glb
+Model: Pit Crew Mechanic
+Provider: Mint
+Source: https://cdn.mint.gg/owned-artifacts/ae22a7af59757e20ca37fa08766aff06dd8bafdc5a3e5920a050049bbd5874a3
+Catalog: https://raw.githubusercontent.com/mintdotgg/free-3d-models/main/catalog.json
+License: Verify catalog CC0 terms
+
+File: tow-truck.glb
+Model: Flatbed Tow Truck
+Provider: Mint
+Source: https://cdn.mint.gg/owned-artifacts/a9782f84df0b85a93a50f010520329c72b576ba30d631a50d5e6f30ce35d8f54
+Catalog: https://raw.githubusercontent.com/mintdotgg/free-3d-models/main/catalog.json
+License: Verify catalog CC0 terms
+
+File: engine.glb
+Model: Four Cylinder Car Engine
+Provider: Mint
+Source: https://cdn.mint.gg/owned-artifacts/610f89d1559886076efe4c00fd02976955bdf970f0665b8d1acd14e55011e802
+Catalog: https://raw.githubusercontent.com/mintdotgg/free-3d-models/main/catalog.json
+License: Verify catalog CC0 terms
+
+File: toolbox.glb
+Model: Metal Toolbox
+Provider: Mint
+Source: https://cdn.mint.gg/owned-artifacts/07bb06f58baf1c3287758961a7cf1a43bcab1c7f12e9846d2050d53f2de6a0e9
+Catalog: https://raw.githubusercontent.com/mintdotgg/free-3d-models/main/catalog.json
+License: Verify catalog CC0 terms
+
+File: red-toolbox.glb
+Model: Red Metal Toolbox
+Provider: Mint
+Source: https://cdn.mint.gg/owned-artifacts/fdbb7a6436a7b6521f23a39ddcbf4f336f8b25cb9cf73de2245be5b8dd803343
+Catalog: https://raw.githubusercontent.com/mintdotgg/free-3d-models/main/catalog.json
+License: Verify catalog CC0 terms
+
+File: workshop.glb
+Model: Car Mechanic Workshop
+Provider: Mint
+Source: https://cdn.mint.gg/owned-artifacts/cf371a39b96b386cdb5b1bb626813e7f1f040e3c0b714d07cca9c98291b5ca4d
+Catalog: https://raw.githubusercontent.com/mintdotgg/free-3d-models/main/catalog.json
+License: Verify catalog CC0 terms

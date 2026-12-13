@@ -10,23 +10,13 @@ import {
     useMapEvents
 } from "react-leaflet";
 
-import L from "leaflet";
+import { customerIcon } from "../utils/mapIcons";
+
+import "../styles/premium/map-theme.css";
 
 import "leaflet/dist/leaflet.css";
 
-import markerIcon from "leaflet/dist/images/marker-icon.png";
-import markerIconRetina from "leaflet/dist/images/marker-icon-2x.png";
-import markerShadow from "leaflet/dist/images/marker-shadow.png";
 
-const locationIcon = L.icon({
-    iconUrl: markerIcon,
-    iconRetinaUrl: markerIconRetina,
-    shadowUrl: markerShadow,
-    iconSize: [25, 41],
-    iconAnchor: [12, 41],
-    popupAnchor: [1, -34],
-    shadowSize: [41, 41]
-});
 
 function MapController({
     latitude,
@@ -76,6 +66,7 @@ export default function LocationMap({
     return (
 
         <MapContainer
+            className="rl-premium-map"
 
             center={position}
 
@@ -107,7 +98,7 @@ export default function LocationMap({
 
             <Marker
                 position={position}
-                icon={locationIcon}
+                icon={customerIcon}
             >
 
                 <Popup>
@@ -123,8 +114,13 @@ export default function LocationMap({
                 radius={Number(radius) * 1000}
 
                 pathOptions={{
-                    color: "#ea580c",
-                    fillOpacity: 0.08
+                    color: "#3b82f6",
+                    fillColor: "#2563eb",
+                    fillOpacity: 0.025,
+                    opacity: 0.65,
+                    weight: 1.5,
+                    dashArray: "6 8",
+                    className: "rl-map-radius"
                 }}
             />
 

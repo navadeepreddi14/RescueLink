@@ -1,0 +1,66 @@
+[
+  {
+    "file": "mechanic.glb",
+    "name": "Auto Mechanic Character",
+    "sizeMB": "1.24",
+    "meshes": 1,
+    "skins": 0,
+    "animations": []
+  },
+  {
+    "file": "female-mechanic.glb",
+    "name": "Female Mechanic",
+    "sizeMB": "1.32",
+    "meshes": 1,
+    "skins": 0,
+    "animations": []
+  },
+  {
+    "file": "pit-mechanic.glb",
+    "name": "Pit Crew Mechanic",
+    "sizeMB": "1.27",
+    "meshes": 1,
+    "skins": 0,
+    "animations": []
+  },
+  {
+    "file": "tow-truck.glb",
+    "name": "Flatbed Tow Truck",
+    "sizeMB": "2.28",
+    "meshes": 1,
+    "skins": 0,
+    "animations": []
+  },
+  {
+    "file": "engine.glb",
+    "name": "Four Cylinder Car Engine",
+    "sizeMB": "2.25",
+    "meshes": 1,
+    "skins": 0,
+    "animations": []
+  },
+  {
+    "file": "toolbox.glb",
+    "name": "Metal Toolbox",
+    "sizeMB": "1.67",
+    "meshes": 1,
+    "skins": 0,
+    "animations": []
+  },
+  {
+    "file": "red-toolbox.glb",
+    "name": "Red Metal Toolbox",
+    "sizeMB": "1.45",
+    "meshes": 1,
+    "skins": 0,
+    "animations": []
+  },
+  {
+    "file": "workshop.glb",
+    "name": "Car Mechanic Workshop",
+    "sizeMB": "1.78",
+    "meshes": 1,
+    "skins": 0,
+    "animations": []
+  }
+]

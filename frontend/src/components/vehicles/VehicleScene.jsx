@@ -50,22 +50,27 @@ function LoadingModel() {
 
 export default function VehicleScene({
     modelPath,
-    autoRotate = true
+    autoRotate = false
 }) {
 
     const reducedMotion = useReducedMotion();
 
     return (
         <Canvas
-            shadows
-            dpr={[1, 1.5]}
+            frameloop={
+                autoRotate && !reducedMotion
+                    ? "always"
+                    : "demand"
+            }
+            dpr={1}
             camera={{
                 position: [6, 3, 7],
                 fov: 40
             }}
             gl={{
                 antialias: true,
-                alpha: true
+                alpha: true,
+                powerPreference: "high-performance"
             }}
         >
 
@@ -91,7 +96,10 @@ export default function VehicleScene({
 
             <Suspense fallback={<LoadingModel />}>
 
-                <Environment resolution={256}>
+                <Environment
+                    resolution={128}
+                    frames={1}
+                >
 
                     <Lightformer
                         intensity={4}
@@ -128,7 +136,8 @@ export default function VehicleScene({
                     scale={12}
                     blur={2.5}
                     far={5}
-                    resolution={512}
+                    resolution={128}
+                    frames={1}
                 />
 
             </Suspense>

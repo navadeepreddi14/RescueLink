@@ -1,0 +1,28 @@
+.rl-developer-footer {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 10px;
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.5;
+    background: var(--rl-surface);
+    color: var(--rl-muted);
+    border-top: 1px solid var(--rl-border);
+}
+
+.rl-developer-footer a {
+    color: var(--rl-primary);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.rl-developer-footer a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+    .rl-developer-footer {
+        font-size: 10px;
+        padding: 10px 5px;
+    }
+}

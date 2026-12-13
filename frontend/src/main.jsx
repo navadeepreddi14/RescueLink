@@ -1,3 +1,4 @@
+import DeveloperFooter from "./components/DeveloperFooter";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 
@@ -24,7 +25,10 @@ createRoot(
 
         <ThemeProvider>
 
+            <>
             <App />
+            <DeveloperFooter />
+        </>
 
             <div className="rl-theme-floating">
                 <ThemeToggle />

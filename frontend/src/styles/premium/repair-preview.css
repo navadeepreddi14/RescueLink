@@ -1,0 +1,90 @@
+.repair-preview {
+    margin-top: 16px;
+    overflow: hidden;
+    border-radius: 16px;
+}
+
+.repair-preview-button {
+    width: 100%;
+    padding: 13px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border: 1px solid #2563eb;
+    border-radius: 12px;
+    background: rgba(37, 99, 235, 0.1);
+    color: var(--rl-text);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.repair-preview-button:hover {
+    background: #2563eb;
+    color: white;
+}
+
+.repair-preview-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 14px;
+    background: #0f172a;
+    color: white;
+}
+
+.repair-preview-header span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.repair-preview-controls {
+    display: flex;
+    gap: 8px;
+}
+
+.repair-preview-controls button {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    background: #1e293b;
+    color: white;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.repair-preview-controls button:hover {
+    background: #2563eb;
+}
+
+.repair-preview-loading,
+.repair-preview-error {
+    min-height: 220px;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    text-align: center;
+    background: #0f172a;
+    color: white;
+}
+
+.repair-preview-hint {
+    text-align: center;
+    font-size: 12px;
+    color: var(--rl-muted);
+    padding: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .repair-preview-button {
+        transition: none;
+    }
+}

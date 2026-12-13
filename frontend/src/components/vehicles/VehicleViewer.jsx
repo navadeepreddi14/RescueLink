@@ -2,7 +2,9 @@ import {
     Component,
     lazy,
     Suspense,
-    useState
+    useState,
+    useEffect,
+    useRef
 } from "react";
 
 import {
@@ -112,7 +114,74 @@ export default function VehicleViewer({
         useAssetAvailable(modelPath);
 
     const [autoRotate, setAutoRotate] =
+        useState(false);
+
+    const viewerRef = useRef(null);
+
+    const [visible, setVisible] =
         useState(true);
+
+    const [pageVisible, setPageVisible] =
+        useState(!document.hidden);
+
+    // Detect whether the viewer is visible.
+
+    useEffect(() => {
+
+        if (!viewerRef.current) {
+            return;
+        }
+
+        const observer = new IntersectionObserver(
+            entries => {
+
+                const isVisible =
+                    entries[0].isIntersecting;
+
+                setVisible(isVisible);
+
+                if (!isVisible) {
+                    setAutoRotate(false);
+                }
+            },
+            {
+                threshold: 0
+            }
+        );
+
+        observer.observe(viewerRef.current);
+
+        return () => observer.disconnect();
+
+    }, []);
+
+    // Pause rotation when browser tab is hidden.
+
+    useEffect(() => {
+
+        function handleVisibility() {
+
+            setPageVisible(!document.hidden);
+
+            if (document.hidden) {
+                setAutoRotate(false);
+            }
+        }
+
+        document.addEventListener(
+            "visibilitychange",
+            handleVisibility
+        );
+
+        return () => {
+
+            document.removeEventListener(
+                "visibilitychange",
+                handleVisibility
+            );
+        };
+
+    }, []);
 
     const [resetKey, setResetKey] =
         useState(0);
@@ -127,7 +196,10 @@ export default function VehicleViewer({
     );
 
     return (
-        <div className="vehicle-viewer">
+        <div
+            className="vehicle-viewer"
+            ref={viewerRef}
+        >
 
             <div className="vehicle-viewer-header">
 
@@ -191,7 +263,10 @@ export default function VehicleViewer({
                             <VehicleScene
                                 modelPath={modelPath}
                                 autoRotate={
-                                    autoRotate && !reducedMotion
+                                    autoRotate &&
+                                    !reducedMotion &&
+                                    visible &&
+                                    pageVisible
                                 }
                             />
 

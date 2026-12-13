@@ -1,3 +1,4 @@
+
 import { useEffect, useState, useCallback, useRef } from "react";
 
 import useAuth from "../hooks/useAuth";
@@ -130,6 +131,8 @@ export default function ServiceHistory() {
     return (
 
         <section className="service-history">
+
+
 
             <div className="history-heading">
 
@@ -282,11 +285,14 @@ export default function ServiceHistory() {
 
                         <div className="service-success">
                             Service completed successfully.
+
                         </div>
 
                     )}
 
-                    {assignment.status === "CANCELLED" && (
+
+
+    {assignment.status === "CANCELLED" && (
 
                         <div className="service-cancelled">
 

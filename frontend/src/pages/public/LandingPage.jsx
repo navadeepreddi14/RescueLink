@@ -1,4 +1,8 @@
-import { useState } from "react";
+import {
+    useState,
+    useEffect,
+    useRef
+} from "react";
 
 import { Link } from "react-router-dom";
 
@@ -85,6 +89,36 @@ export default function LandingPage() {
     ) || vehicles[2];
 
     const SelectedIcon = vehicle.icon;
+
+    const showroomRef = useRef(null);
+
+    const [showroomVisible, setShowroomVisible] =
+        useState(true);
+
+    useEffect(() => {
+
+        if (!showroomRef.current) {
+            return;
+        }
+
+        const observer = new IntersectionObserver(
+            entries => {
+
+                setShowroomVisible(
+                    entries[0].isIntersecting
+                );
+            },
+            {
+                rootMargin: "100px",
+                threshold: 0
+            }
+        );
+
+        observer.observe(showroomRef.current);
+
+        return () => observer.disconnect();
+
+    }, []);
 
     return (
 
@@ -300,6 +334,7 @@ export default function LandingPage() {
 
                         <motion.div
                             className="pl-visual"
+                            ref={showroomRef}
                             initial={{
                                 opacity: 0,
                                 scale: 0.94
@@ -313,7 +348,9 @@ export default function LandingPage() {
                             }}
                         >
 
-                            <VehicleViewer
+                            {
+                                showroomVisible ? (
+                                    <VehicleViewer
                                 key={vehicle.id}
                                 modelPath={vehicle.model}
                                 imagePath={vehicle.image}
@@ -321,6 +358,28 @@ export default function LandingPage() {
                                 description={vehicle.description}
                                 icon={vehicle.icon}
                             />
+                                ) : (
+                                    <div
+                                        className="showroom-sleep"
+                                        style={{
+                                            minHeight: 370,
+                                            display: "grid",
+                                            placeItems: "center",
+                                            borderRadius: 26,
+                                            background: "#0f172a",
+                                            color: "white"
+                                        }}
+                                    >
+                                        <div style={{
+                                            textAlign: "center"
+                                        }}>
+                                            <SelectedIcon size={64} />
+                                            <h3>{vehicle.title}</h3>
+                                            <p>3D showroom paused</p>
+                                        </div>
+                                    </div>
+                                )
+                            }
 
                             <div className="showroom-switcher">
 

@@ -11,6 +11,8 @@ import {
     CheckCircle2
 } from "lucide-react";
 
+import RepairPreview from "./RepairPreview";
+
 import useAssetAvailable from "../../hooks/useAssetAvailable";
 
 export default function ServiceVisualCard({
@@ -58,6 +60,8 @@ export default function ServiceVisualCard({
                 duration: 0.45
             }}
         >
+
+            {/* SERVICE MEDIA SECTION */}
 
             <div className="service-media">
 
@@ -119,7 +123,7 @@ export default function ServiceVisualCard({
                                 </span>
 
                                 <small>
-                                    Service visual pending
+                                    Interactive 3D preview below
                                 </small>
 
                             </div>
@@ -162,12 +166,16 @@ export default function ServiceVisualCard({
 
             </div>
 
+            {/* SERVICE INFORMATION */}
+
             <div className="service-visual-body">
 
                 <div className="service-visual-title">
 
                     <div className="service-visual-icon">
+
                         <Icon size={23} />
+
                     </div>
 
                     <h3>{service.title}</h3>
@@ -175,6 +183,8 @@ export default function ServiceVisualCard({
                 </div>
 
                 <p>{service.description}</p>
+
+                {/* SERVICE PROCESS STEPS */}
 
                 <div className="service-repair-steps">
 
@@ -196,6 +206,14 @@ export default function ServiceVisualCard({
                     ))}
 
                 </div>
+
+                {/* INTERACTIVE 3D REPAIR PREVIEW */}
+
+                <RepairPreview
+                    serviceId={service.id}
+                />
+
+                {/* REQUEST ASSISTANCE */}
 
                 <Link
                     to="/login"

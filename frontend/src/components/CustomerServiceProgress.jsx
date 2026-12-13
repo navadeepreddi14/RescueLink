@@ -124,7 +124,7 @@ export default function CustomerServiceProgress({
 
                         This application records service charges.
 
-                        No online payment will be processed.
+                        After confirmation, you can view the completed service in Service History.
 
                     </small>
 

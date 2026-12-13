@@ -447,7 +447,7 @@ class AuthIntegrationTest {
                     .contentType(MediaType.APPLICATION_JSON)
                     .content(loginBody(PASSWORD))
             )
-            .andExpect(status().isUnauthorized());
+            .andExpect(status().isForbidden());
 
         System.out.println(
                 "PASS: Suspended account login rejected"

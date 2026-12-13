@@ -1,6 +1,7 @@
 package com.rescuelink.websocket.config;
 
 import org.springframework.context.annotation.Configuration;
+import org.springframework.beans.factory.annotation.Value;
 
 import org.springframework.messaging.simp.config.ChannelRegistration;
 import org.springframework.messaging.simp.config.MessageBrokerRegistry;
@@ -16,6 +17,9 @@ public class WebSocketConfig
         implements WebSocketMessageBrokerConfigurer {
 
     private final WebSocketAuthInterceptor authInterceptor;
+
+    @Value("${rescuelink.cors.allowed-origin:http://localhost:5173}")
+    private String allowedOrigin;
 
     public WebSocketConfig(
             WebSocketAuthInterceptor authInterceptor) {
@@ -41,7 +45,7 @@ public class WebSocketConfig
         registry.addEndpoint("/ws")
 
                 .setAllowedOrigins(
-                        "http://localhost:5173"
+                        allowedOrigin
                 );
     }
 

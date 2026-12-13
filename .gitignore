@@ -79,3 +79,26 @@ logs/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+
+
+# RescueLink local development backups
+/frontend/.*-backup/
+/frontend/upgrade_*.cjs
+/frontend/optimize_*.cjs
+/frontend/download_*.cjs
+/frontend/find_*.cjs
+/final_audit.cjs
+/backend/[[]Help
+/backend/cd
+
+
+# Local payment development files
+/.payment-upgrade-backup/
+/upgrade_payments.cjs
+/backend/payment-env.cmd
+/backend/*-error.txt
+/backend/final-test-result.txt
+
+/backend/deployment-test-result.txt
+/frontend/.vercel/

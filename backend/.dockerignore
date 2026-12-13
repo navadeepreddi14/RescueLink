@@ -1,0 +1,12 @@
+target/
+.git/
+.env
+.env.*
+*.log
+*.bak
+*.txt
+setup-env.cmd
+oldVersion/
+backend/
+HELP.md
+*.ps1

@@ -40,11 +40,40 @@ export default function AuthLayout({
     title,
     subtitle
 }) {
-
     const isRegister = mode === "register";
 
-    return (
+    const showcaseContent = (
+        <div className="pa-showcase-content">
 
+            <div className="pa-eyebrow">
+                <span />
+                INTELLIGENT ROADSIDE ASSISTANCE
+            </div>
+
+            <h1>
+                {isRegister
+                    ? "A better journey"
+                    : "Every journey"}
+
+                {isRegister ? <br /> : " "}
+
+                <em>
+                    {isRegister
+                        ? "starts here."
+                        : "deserves support."}
+                </em>
+            </h1>
+
+            <p>
+                {isRegister
+                    ? "Join a connected platform for customers and roadside assistance providers."
+                    : "Your connected platform for mechanic discovery, roadside assistance and real-time service tracking."}
+            </p>
+
+        </div>
+    );
+
+    return (
         <div className={`pa-page pa-${mode}`}>
 
             <header className="pa-header">
@@ -64,11 +93,8 @@ export default function AuthLayout({
                 <div className="pa-header-actions">
 
                     <Link to="/" className="pa-back">
-
                         <ArrowLeft size={17} />
-
                         <span>Back to home</span>
-
                     </Link>
 
                     <ThemeToggle />
@@ -86,40 +112,11 @@ export default function AuthLayout({
                     transition={{ duration: 0.5 }}
                 >
 
-                    <div className="pa-showcase-content">
-
-                        <div className="pa-eyebrow">
-                            <span />
-                            INTELLIGENT ROADSIDE ASSISTANCE
-                        </div>
-
-                        <h1>
-
-                            {isRegister
-                                ? "A better journey"
-                                : "Every journey"}
-
-                            <br />
-
-                            <em>
-                                {isRegister
-                                    ? "starts here."
-                                    : "deserves support."}
-                            </em>
-
-                        </h1>
-
-                        <p>
-
-                            {isRegister
-                                ? "Join a connected platform for customers and roadside assistance providers."
-                                : "Your connected platform for mechanic discovery, roadside assistance and real-time service tracking."}
-
-                        </p>
-
-                    </div>
+                    {isRegister && showcaseContent}
 
                     <div className="pa-vehicle">
+
+                        {!isRegister && showcaseContent}
 
                         <VehicleViewer
                             modelPath="/models/vehicles/car.glb"
@@ -137,7 +134,6 @@ export default function AuthLayout({
                             const Icon = feature.icon;
 
                             return (
-
                                 <div
                                     className="pa-feature"
                                     key={feature.title}
@@ -160,7 +156,6 @@ export default function AuthLayout({
                                     </div>
 
                                 </div>
-
                             );
                         })}
 
@@ -178,19 +173,15 @@ export default function AuthLayout({
                     <div className="pa-card">
 
                         <div className="pa-card-icon">
-
                             <LockKeyhole size={27} />
-
                         </div>
 
                         <div className="pa-card-heading">
 
                             <span className="pa-kicker">
-
                                 {isRegister
                                     ? "GET STARTED"
                                     : "WELCOME BACK"}
-
                             </span>
 
                             <h2>{title}</h2>
@@ -221,6 +212,5 @@ export default function AuthLayout({
             </footer>
 
         </div>
-
     );
 }

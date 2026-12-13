@@ -850,3 +850,226 @@ body:has(.pa-page) .rl-theme-floating {
         scroll-behavior: auto !important;
     }
 }
+/* =========================================
+   RESCUELINK - COMPACT LOGIN LAYOUT
+========================================= */
+
+.pa-login .pa-main {
+    max-width: 1440px;
+    gap: 28px;
+    padding-top: 30px;
+    padding-bottom: 30px;
+}
+
+.pa-login .pa-showcase {
+    position: relative;
+    top: auto;
+    gap: 16px;
+    padding: 26px;
+    min-width: 0;
+    border-radius: 25px;
+}
+
+.pa-login .pa-showcase-content {
+    padding: 0;
+    margin: 0;
+}
+
+.pa-login .pa-eyebrow {
+    margin-bottom: 14px;
+}
+
+.pa-login .pa-showcase h1 {
+    margin: 0;
+    font-size: clamp(20px, 2vw, 30px);
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: -0.035em;
+}
+
+.pa-login .pa-showcase-content > p {
+    margin-top: 10px;
+    margin-bottom: 0;
+    max-width: none;
+    font-size: 13px;
+    line-height: 1.65;
+}
+
+/* Unified heading and automotive section */
+
+.pa-login .pa-vehicle {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    min-width: 0;
+}
+
+.pa-login .pa-vehicle .vehicle-viewer {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.pa-login .pa-vehicle .vehicle-viewer-header h3 {
+    font-size: 17px;
+}
+
+.pa-login .pa-vehicle .vehicle-canvas {
+    height: 240px;
+    min-height: 240px;
+}
+
+.pa-login .pa-vehicle .vehicle-controls {
+    margin-top: 5px;
+}
+
+.pa-login .pa-vehicle .vehicle-controls button {
+    padding: 8px 12px;
+}
+
+.pa-login .pa-vehicle .vehicle-instructions {
+    margin-top: 8px;
+    font-size: 10px;
+}
+
+/* Compact feature cards */
+
+.pa-login .pa-features {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.pa-login .pa-feature {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 10px;
+}
+
+.pa-login .pa-feature-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+}
+
+.pa-login .pa-feature-icon svg {
+    width: 17px;
+    height: 17px;
+}
+
+.pa-login .pa-feature strong {
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.pa-login .pa-feature small {
+    font-size: 10px;
+    line-height: 1.4;
+}
+
+/* Sign-in card */
+
+.pa-login .pa-form-section {
+    align-self: stretch;
+    align-items: stretch;
+    padding: 0;
+}
+
+.pa-login .pa-card {
+    width: 100%;
+    max-width: none;
+    padding: 26px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    border-radius: 25px;
+}
+
+.pa-login .pa-card-icon {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 16px;
+}
+
+.pa-login .pa-card-heading {
+    margin-bottom: 22px;
+}
+
+.pa-login .pa-card-heading h2 {
+    font-size: clamp(25px, 2.5vw, 34px);
+}
+
+.pa-login .pa-form {
+    gap: 17px;
+}
+
+.pa-login .pa-divider {
+    margin: 20px 0 16px;
+}
+
+.pa-login .pa-security-note {
+    margin-top: 18px;
+}
+
+/* Desktop */
+
+@media (min-width: 851px) {
+
+    .pa-login .pa-main {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        align-items: stretch;
+    }
+
+    .pa-login .pa-card {
+        flex: 1;
+    }
+}
+
+/* Mobile and tablet */
+
+@media (max-width: 850px) {
+
+    .pa-login .pa-main {
+        gap: 20px;
+    }
+
+    .pa-login .pa-card {
+        max-width: 600px;
+    }
+
+    .pa-login .pa-showcase h1 {
+        font-size: 27px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .pa-login .pa-showcase,
+    .pa-login .pa-card {
+        padding: 20px;
+        border-radius: 20px;
+    }
+
+    .pa-login .pa-showcase h1 {
+        font-size: 23px;
+    }
+
+    .pa-login .pa-vehicle .vehicle-canvas {
+        height: 220px;
+        min-height: 220px;
+    }
+
+    .pa-login .pa-features {
+        grid-template-columns: 1fr;
+    }
+
+    .pa-login .pa-feature {
+        flex-direction: row;
+        align-items: center;
+    }
+}
