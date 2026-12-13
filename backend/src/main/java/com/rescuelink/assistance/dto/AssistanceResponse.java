@@ -1,10 +1,11 @@
 package com.rescuelink.assistance.dto;
 
 import java.math.BigDecimal;
-import java.time.LocalDateTime;
+import java.time.OffsetDateTime;
 
 import com.rescuelink.assistance.entity.AssistanceRequest;
 import com.rescuelink.common.enums.*;
+import com.rescuelink.common.util.DateTimeUtil;
 
 public record AssistanceResponse(
 
@@ -22,9 +23,9 @@ public record AssistanceResponse(
         BigDecimal estimatedCost,
         RequestStatus status,
         String cancellationReason,
-        LocalDateTime expiresAt,
-        LocalDateTime createdAt,
-        LocalDateTime updatedAt
+        OffsetDateTime expiresAt,
+        OffsetDateTime createdAt,
+        OffsetDateTime updatedAt
 
 ) {
 
@@ -47,9 +48,15 @@ public record AssistanceResponse(
                 request.getEstimatedCost(),
                 request.getStatus(),
                 request.getCancellationReason(),
-                request.getExpiresAt(),
-                request.getCreatedAt(),
-                request.getUpdatedAt()
+
+                DateTimeUtil.withOffset(
+                        request.getExpiresAt()),
+
+                DateTimeUtil.withOffset(
+                        request.getCreatedAt()),
+
+                DateTimeUtil.withOffset(
+                        request.getUpdatedAt())
         );
     }
 }
