@@ -2,6 +2,8 @@ package com.rescuelink.provider.dto;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.time.OffsetDateTime;
+import java.time.ZoneId;
 import java.util.List;
 
 import com.rescuelink.common.enums.*;
@@ -21,11 +23,23 @@ public record MechanicProfileResponse(
     BigDecimal latitude,
     BigDecimal longitude,
     BigDecimal serviceRadiusKm,
-    LocalDateTime lastLocationAt,
-    LocalDateTime createdAt,
-    LocalDateTime updatedAt
+    OffsetDateTime lastLocationAt,
+    OffsetDateTime createdAt,
+    OffsetDateTime updatedAt
 
 ) {
+
+    private static OffsetDateTime withOffset(
+            LocalDateTime dateTime) {
+
+        if (dateTime == null) {
+            return null;
+        }
+
+        return dateTime
+                .atZone(ZoneId.systemDefault())
+                .toOffsetDateTime();
+    }
 
     public static MechanicProfileResponse from(
             ServiceProviderProfile profile) {
@@ -43,9 +57,9 @@ public record MechanicProfileResponse(
             profile.getLatitude(),
             profile.getLongitude(),
             profile.getServiceRadiusKm(),
-            profile.getLastLocationAt(),
-            profile.getCreatedAt(),
-            profile.getUpdatedAt()
+            withOffset(profile.getLastLocationAt()),
+            withOffset(profile.getCreatedAt()),
+            withOffset(profile.getUpdatedAt())
         );
     }
 }
