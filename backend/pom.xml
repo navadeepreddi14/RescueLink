@@ -128,6 +128,12 @@
             <artifactId>spring-boot-starter-oauth2-resource-server</artifactId>
         </dependency>
 
+        <dependency>
+            <groupId>org.hibernate.orm</groupId>
+            <artifactId>hibernate-community-dialects</artifactId>
+            <version>7.2.25.Final</version>
+        </dependency>
+
     </dependencies>
 
     <!-- Maven Build Configuration -->
