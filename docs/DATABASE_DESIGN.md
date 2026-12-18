@@ -1,6 +1,6 @@
 # Database design
 
-The domain uses seven tables. Flyway also manages migration metadata. Use the versioned SQL migrations as the authority for physical column names, constraints and indexes.
+V1 creates seven core tables. V2 adds an eighth table, `payments`, with at most one payment per assignment. The production profile disables the payment endpoints. This setting does not undo the database migration. Flyway also manages migration metadata. Use the versioned SQL migrations as the authority for physical column names, constraints and indexes.
 
 | Table | Responsibility |
 |---|---|
@@ -11,11 +11,13 @@ The domain uses seven tables. Flyway also manages migration metadata. Use the ve
 | location_updates | Mechanic location tracking |
 | messages | Customer-mechanic communication |
 | reviews | Customer ratings and feedback |
+| payments | Optional payment state, amount, currency and gateway references |
 
 ## Relationships
 
 ```mermaid
 erDiagram
+    SERVICE_ASSIGNMENTS ||--o| PAYMENTS : has
 USERS ||--o| SERVICE_PROVIDER_PROFILES : has
 USERS ||--o{ ASSISTANCE_REQUESTS : creates
 ASSISTANCE_REQUESTS ||--o| SERVICE_ASSIGNMENTS : receives
