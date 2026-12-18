@@ -48,7 +48,8 @@ export default function AdminDashboard() {
     }
 
     useEffect(() => {
-        loadMechanics();
+        const initialLoad = window.setTimeout(loadMechanics, 0);
+        return () => window.clearTimeout(initialLoad);
     }, []);
 
     async function handleDecision(profileId, action) {

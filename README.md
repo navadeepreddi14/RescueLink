@@ -206,7 +206,7 @@ The assignment engine uses transactional operations, pessimistic database lockin
 
 The implementation also checks mechanic availability and active assignments before creating a new assignment.
 
-Concurrent execution scenarios require dedicated integration testing.
+A local MySQL check raced two mechanics for one request in 15 runs. Each run produced one assignment and one conflict. See [verification details](docs/DEVELOPMENT_PROGRESS.md).
 
 ### Dynamic Pricing
 
@@ -421,7 +421,7 @@ npm run build
 
 Testing areas include authentication, JWT validation, password encoding, database persistence and mechanic matching.
 
-The latest full regression suite and complete end-to-end workflow verification are pending.
+The local MySQL run passed all 39 Maven tests. Additional checks covered competing accepts and the API workflow from registration through a completed service and review. See the [test guide](docs/TESTING.md) for the scenarios and [verification notes](docs/DEVELOPMENT_PROGRESS.md) for limits.
 
 ## Demo
 
@@ -445,7 +445,11 @@ Core application modules have been implemented. The project is currently undergo
 
 This is an educational portfolio project and is not intended to replace professional emergency response services.
 
-## Third-party assets
+## License
+
+Original RescueLink code and documentation are available under the [MIT License](LICENSE). Dependencies and third-party assets retain their own terms.
+
+### Third-party assets
 
 The model files have their own terms. See [vehicle credits](frontend/public/models/vehicles/CREDITS.txt) and [mechanic and workshop credits](frontend/public/models/mechanics/CREDITS.txt) before redistributing assets. Preserve source notices and attribution for the CC BY model.
 

@@ -1,11 +1,9 @@
 import {
-    createContext,
-    useContext,
     useEffect,
     useState
 } from "react";
 
-const ThemeContext = createContext(null);
+import { ThemeContext } from "../hooks/useTheme";
 
 const STORAGE_KEY = "rescuelink_theme";
 
@@ -68,18 +66,4 @@ export function ThemeProvider({ children }) {
         </ThemeContext.Provider>
 
     );
-}
-
-export function useTheme() {
-
-    const context = useContext(ThemeContext);
-
-    if (!context) {
-
-        throw new Error(
-            "useTheme must be used inside ThemeProvider"
-        );
-    }
-
-    return context;
 }

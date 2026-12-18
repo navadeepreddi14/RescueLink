@@ -1,30 +1,31 @@
-# Development progress
+# Release verification
 
-## Verification on 18 December 2026
+Local checks on 18 December 2026 used Java 21, MySQL Community Server 8.0.46 and a Vite production build. Test records were synthetic. These findings cover the release candidate, not the hosted deployment.
 
-Reviewed revision `2ddd78c` on `docs/open-source-readiness`, based on `deployment/free-cloud` at `4c5a5e7`. The current snapshot was checked against Git blob hashes. The production frontend build included the hero image and all 13 GLB model files.
-
-| Check | Result | Limits |
+| Check | Result | Scope |
 | --- | --- | --- |
-| Java 21 compilation and unit tests | 21 passed | Password encoding, JWT, matching and payment signatures |
-| Supplemental Maven run | 38 passed including the 21 unit tests | Temporary H2 database in MySQL mode, Hibernate create-drop, Flyway disabled |
-| Frontend | Production build succeeded | Large chunk warning. Visual assets and runtime behavior need a browser check. |
-| Frontend lint | 23 warnings, no errors reported | Review the React ref and effect warnings before release. |
+| Flyway | V1 and V2 applied | Empty MySQL database, eight business tables |
+| Maven | 39 passed, zero failed or skipped | Authentication, persistence, matching, tokens, password encoding, payment signatures and timestamp precision |
+| Concurrent acceptance | 15 of 15 runs passed after the timestamp fix | Additional local harness with separate service transactions for two mechanics |
+| API workflow | Passed | Registration, administrator approval, availability, request, acceptance, travel, arrival, work, completion, customer confirmation and review |
+| Access control | Unrelated customer received HTTP 404 | Assignment messages were not disclosed |
+| Frontend | Production build passed with all 13 GLB models. Oxlint reported no warnings or errors. | Vite still reports a large 3D bundle |
+| Chromium | Passed | Customer signup, theme change, session restore, logout and login against the local API |
 
-The H2 run used a temporary test-only dependency and environment overrides. No H2 dependency or schema-generation change is required in production. These results do not validate the MySQL migrations.
+## Competing mechanics
 
-## Additional checks on 18 December 2026
+The initial MySQL check exposed an intermittent failure. A fractional location time could round into the next second in a DATETIME column. Both mechanics then appeared ineligible. RescueLink now discards fractional seconds when assigning the location timestamp. The future-time check remains in force.
 
-- **MySQL 8.0.46** — Executed V1 and V2 SQL in order during initialization of a disposable local database. Verified that all eight application tables were created. With synthetic rows, a second assignment for one request and a second payment for one assignment were both ignored under INSERT IGNORE. Counts remained one. This checked schema constraints without a running application or Flyway.
-- **Concurrent acceptance** — A temporary H2 test synchronized two eligible mechanics at a barrier and called the Spring assignment service in separate transactions. In five runs, exactly one call succeeded and one returned a conflict (409). Each run created one assignment and left the request assigned. This exercise is separate from the 38-test run and does not establish MySQL locking behavior.
-- **History review** — Gitleaks 8.30.1 found no matches in the messages and 341 distinct file versions reachable through the 29 reviewed commits. Binary files were checked for printable strings. One older model was retrieved from its credited source and matched the historical Git blob hash. This is a point-in-time scan. It cannot rule out all sensitive data or cover unreachable objects.
-- **Frontend** — The full-asset production build and lint command exited successfully. Review the 23 lint warnings and large chunk warning separately.
+The local harness created two eligible mechanics and a fresh request per run. A barrier synchronized the two calls to the assignment service. Each run produced one successful return, one conflict, an assigned request and exactly one additional assignment. These runs and the browser and API exercises are separate from the 39 Maven tests.
 
-## Remaining release checks
+## Source and assets
 
-- Run Spring Boot with Flyway against a disposable MySQL 8 instance. The review environment denied MySQL Unix socket creation.
-- Exercise the full workflow in separate customer and mechanic sessions. Test two simultaneous accepts and reconnect behavior.
-- Check screenshots and model rendering with the original assets.
-- Recheck any new changes, preserve third-party attribution and confirm the project license before publishing.
+The history scan checked 29 commits through 2ddd78c, including 341 distinct file versions and printable strings from binaries. Git blob hashes matched the source material. The older car model was verified against the credited upstream file. Gitleaks reported no matches. The subsequent verification notes and release changes were also scanned. Pattern scanning cannot rule out every sensitive value.
 
-See [test scenarios](TESTING.md) and [troubleshooting](ERROR_LOG.md).
+## Further checks
+
+- Measure initial load on slower devices and profile the 3D bundle before optimizing it.
+- Verify live GPS, WebSocket reconnection and mobile layout on physical devices.
+- Repeat the [test matrix](TESTING.md) after changes to request expiry, matching or assignment state.
+
+[Configuration and troubleshooting](ERROR_LOG.md) · [Security policy](../SECURITY.md)

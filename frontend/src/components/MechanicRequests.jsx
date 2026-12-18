@@ -1,3 +1,4 @@
+import useClock from "../hooks/useClock";
 import {
     useEffect,
     useRef,
@@ -44,6 +45,7 @@ export default function MechanicRequests({
 
     // CONCURRENCY GUARDS
 
+    const now = useClock(1000);
     const refreshingRef = useRef(false);
 
     const acceptingRef = useRef(false);
@@ -196,7 +198,7 @@ export default function MechanicRequests({
 
     useEffect(() => {
 
-        refresh();
+        const firstLoad = window.setTimeout(() => refresh(), 0);
 
         const interval = setInterval(
 
@@ -206,6 +208,7 @@ export default function MechanicRequests({
         );
 
         return () => {
+            window.clearTimeout(firstLoad);
 
             clearInterval(interval);
         };
@@ -334,7 +337,7 @@ export default function MechanicRequests({
     function isExpired(expiresAt) {
 
         return new Date(expiresAt).getTime()
-            <= Date.now();
+            <= now;
     }
 
 

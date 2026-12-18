@@ -11,6 +11,6 @@
 
 - Measure login and initial dashboard latency separately. Compare cold and warm starts.
 - Review frontend chunk sizes and load 3D scenes only where needed. Confirm a usable fallback for low-powered devices.
-- Investigate React ref and effect warnings. Recheck map cleanup and reconnect behavior after changes.
+- Keep the frontend lint check clean. Recheck map cleanup and reconnect behavior after changes.
 
 These are proposed tasks. No change to payment activation, hosting or database retention is implied.

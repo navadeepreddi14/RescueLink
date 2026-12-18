@@ -17,11 +17,6 @@ export default function useAssetAvailable(path) {
 
         if (assetCache.has(path)) {
 
-            setResult({
-                path,
-                status: assetCache.get(path)
-            });
-
             return;
         }
 
@@ -78,6 +73,8 @@ export default function useAssetAvailable(path) {
     if (!path) {
         return "missing";
     }
+
+    if (assetCache.has(path)) return assetCache.get(path);
 
     return result.path === path
         ? result.status

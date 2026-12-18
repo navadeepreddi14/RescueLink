@@ -79,7 +79,7 @@ export default function CustomerDashboard() {
 
     const [success, setSuccess] = useState("");
 
-    const [now, setNow] = useState(Date.now());
+    const [now, setNow] = useState(Date.now);
 
     async function loadDashboard() {
 
@@ -111,7 +111,8 @@ export default function CustomerDashboard() {
 
     useEffect(() => {
 
-        loadDashboard();
+        const initialLoad = window.setTimeout(loadDashboard, 0);
+        return () => window.clearTimeout(initialLoad);
 
     }, []);
 
@@ -128,7 +129,7 @@ export default function CustomerDashboard() {
 
     useEffect(() => {
 
-        if (!activeRequest) return;
+        if (!activeRequest?.id) return;
 
         const timer = setInterval(async () => {
 

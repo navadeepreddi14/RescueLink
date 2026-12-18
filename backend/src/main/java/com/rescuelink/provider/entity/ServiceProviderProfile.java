@@ -172,7 +172,8 @@ public class ServiceProviderProfile {
     }
 
     public void setLastLocationAt(LocalDateTime lastLocationAt) {
-        this.lastLocationAt = lastLocationAt;
+        // MySQL DATETIME rounds fractional seconds up, which can make a fresh fix appear future-dated.
+        this.lastLocationAt = lastLocationAt == null ? null : lastLocationAt.withNano(0);
     }
 
     public Long getVersion() {

@@ -79,7 +79,8 @@ export default function AdminDashboard() {
 
     useEffect(() => {
 
-        loadDashboard();
+        const initialLoad = window.setTimeout(loadDashboard, 0);
+        return () => window.clearTimeout(initialLoad);
 
     }, [tab]);
 

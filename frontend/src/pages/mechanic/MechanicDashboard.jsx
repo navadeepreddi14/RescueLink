@@ -1,3 +1,4 @@
+import useClock from "../../hooks/useClock";
 import DashboardStats from "../../components/ui/DashboardStats";
 import {
     useEffect,
@@ -41,6 +42,7 @@ export default function MechanicDashboard() {
 
     // PROFILE STATE
 
+    const now = useClock(10000);
     const [profile, setProfile] = useState(null);
 
     const [loading, setLoading] = useState(true);
@@ -121,7 +123,8 @@ export default function MechanicDashboard() {
 
     useEffect(() => {
 
-        loadProfile();
+        const initialLoad = window.setTimeout(loadProfile, 0);
+        return () => window.clearTimeout(initialLoad);
 
     }, [loadProfile]);
 
@@ -524,14 +527,14 @@ export default function MechanicDashboard() {
 
         hasLocation &&
 
-        Date.now() -
+        now -
             new Date(
                 profile.lastLocationAt
             ).getTime() <= 15 * 60 * 1000 &&
 
         new Date(
             profile.lastLocationAt
-        ).getTime() <= Date.now();
+        ).getTime() <= now;
 
 
     // INITIAL LOADING UI

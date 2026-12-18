@@ -1,5 +1,4 @@
 import {
-    Suspense,
     useMemo
 } from "react";
 
@@ -12,8 +11,7 @@ import {
     Lightformer,
     ContactShadows,
     Center,
-    Resize,
-    Html
+    Resize
 } from "@react-three/drei";
 
 import { useReducedMotion } from "motion/react";
@@ -33,18 +31,6 @@ function VehicleModel({ modelPath }) {
                 <primitive object={model} />
             </Center>
         </Resize>
-    );
-}
-
-function LoadingModel() {
-
-    return (
-        <Html center>
-            <div className="vehicle-loading">
-                <div className="rl-premium-spinner" />
-                <span>Loading vehicle...</span>
-            </div>
-        </Html>
     );
 }
 
@@ -94,53 +80,49 @@ export default function VehicleScene({
                 penumbra={1}
             />
 
-            <Suspense fallback={<LoadingModel />}>
+            <Environment
+                resolution={128}
+                frames={1}
+            >
 
-                <Environment
-                    resolution={128}
-                    frames={1}
-                >
-
-                    <Lightformer
-                        intensity={4}
-                        position={[0, 5, 0]}
-                        rotation={[Math.PI / 2, 0, 0]}
-                        scale={[10, 5]}
-                    />
-
-                    <Lightformer
-                        intensity={3}
-                        position={[-5, 2, 0]}
-                        rotation={[0, Math.PI / 2, 0]}
-                        scale={[8, 3]}
-                    />
-
-                    <Lightformer
-                        intensity={2}
-                        color="#38bdf8"
-                        position={[5, 2, 0]}
-                        rotation={[0, -Math.PI / 2, 0]}
-                        scale={[8, 3]}
-                    />
-
-                </Environment>
-
-                <VehicleModel
-                    key={modelPath}
-                    modelPath={modelPath}
+                <Lightformer
+                    intensity={4}
+                    position={[0, 5, 0]}
+                    rotation={[Math.PI / 2, 0, 0]}
+                    scale={[10, 5]}
                 />
 
-                <ContactShadows
-                    position={[0, -1.1, 0]}
-                    opacity={0.65}
-                    scale={12}
-                    blur={2.5}
-                    far={5}
-                    resolution={128}
-                    frames={1}
+                <Lightformer
+                    intensity={3}
+                    position={[-5, 2, 0]}
+                    rotation={[0, Math.PI / 2, 0]}
+                    scale={[8, 3]}
                 />
 
-            </Suspense>
+                <Lightformer
+                    intensity={2}
+                    color="#38bdf8"
+                    position={[5, 2, 0]}
+                    rotation={[0, -Math.PI / 2, 0]}
+                    scale={[8, 3]}
+                />
+
+            </Environment>
+
+            <VehicleModel
+                key={modelPath}
+                modelPath={modelPath}
+            />
+
+            <ContactShadows
+                position={[0, -1.1, 0]}
+                opacity={0.65}
+                scale={12}
+                blur={2.5}
+                far={5}
+                resolution={128}
+                frames={1}
+            />
 
             <OrbitControls
                 makeDefault

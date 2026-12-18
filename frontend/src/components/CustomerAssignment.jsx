@@ -88,14 +88,17 @@ export default function CustomerAssignment() {
 
     useEffect(() => {
 
-        refresh();
+        const firstLoad = window.setTimeout(() => refresh(), 0);
 
         const interval = setInterval(
             refresh,
             10000
         );
 
-        return () => clearInterval(interval);
+        return () => {
+            window.clearTimeout(firstLoad);
+            clearInterval(interval);
+        };
 
     }, [refresh]);
 

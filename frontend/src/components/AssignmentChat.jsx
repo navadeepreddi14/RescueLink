@@ -187,14 +187,17 @@ export default function AssignmentChat({ assignment }) {
 
     useEffect(() => {
 
-        loadMessages(0);
+        const firstLoad = window.setTimeout(() => loadMessages(0), 0);
 
         const interval = setInterval(
             () => loadMessages(0),
             10000
         );
 
-        return () => clearInterval(interval);
+        return () => {
+            window.clearTimeout(firstLoad);
+            clearInterval(interval);
+        };
 
     }, [loadMessages]);
 

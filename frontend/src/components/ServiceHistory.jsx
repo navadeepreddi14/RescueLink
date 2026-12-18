@@ -83,13 +83,18 @@ export default function ServiceHistory() {
 
     useEffect(() => {
 
-        loadHistory();
+        const firstLoad = window.setTimeout(() => loadHistory(), 0);
 
         const interval = setInterval(loadHistory, 15000);
 
+        function invalidateRequests() {
+            requestVersion.current += 1;
+        }
+
         return () => {
+            window.clearTimeout(firstLoad);
             clearInterval(interval);
-            requestVersion.current++;
+            invalidateRequests();
         };
 
     }, [loadHistory]);

@@ -174,12 +174,12 @@ function SmoothMechanic({ position }) {
 
     }, [lat, lng]);
 
-    const initial = useRef(position);
+    const [initial] = useState(position);
 
     return (
         <Marker
             ref={marker}
-            position={initial.current}
+            position={initial}
             icon={mechanicIcon}
             zIndexOffset={500}
         >
@@ -413,7 +413,7 @@ function TrackingContent({ assignment }) {
     useEffect(() => {
         active.current = true;
         generation.current++;
-        refreshLocation();
+        const firstLoad = window.setTimeout(() => refreshLocation(), 0);
 
         const timer = setInterval(
             refreshLocation,
@@ -421,8 +421,8 @@ function TrackingContent({ assignment }) {
         );
 
         return () => {
+            window.clearTimeout(firstLoad);
             active.current = false;
-            generation.current++;
             loading.current = false;
             clearInterval(timer);
         };

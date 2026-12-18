@@ -1,4 +1,4 @@
-import { Suspense, useMemo, useRef } from "react";
+import { useMemo, useRef } from "react";
 
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 
@@ -8,8 +8,7 @@ import {
     Center,
     Resize,
     Environment,
-    Lightformer,
-    Html
+    Lightformer
 } from "@react-three/drei";
 
 import { useReducedMotion } from "motion/react";
@@ -217,29 +216,6 @@ function SceneObjects({ config, rotating }) {
     );
 }
 
-function Loading() {
-
-    return (
-
-        <Html center>
-
-            <div style={{
-                color: "white",
-                background: "#0f172a",
-                padding: "12px 20px",
-                borderRadius: 12,
-                whiteSpace: "nowrap"
-            }}>
-
-                Loading 3D scene...
-
-            </div>
-
-        </Html>
-
-    );
-}
-
 export default function RepairScene({
     serviceId,
     rotating = false
@@ -294,40 +270,36 @@ export default function RepairScene({
                     color="#38bdf8"
                 />
 
-                <Suspense fallback={<Loading />}>
+                <Environment resolution={64} frames={1}>
 
-                    <Environment resolution={64} frames={1}>
-
-                        <Lightformer
-                            intensity={3}
-                            position={[0, 5, 0]}
-                            scale={[10, 10, 1]}
-                            rotation={[
-                                Math.PI / 2,
-                                0,
-                                0
-                            ]}
-                        />
-
-                        <Lightformer
-                            intensity={2}
-                            position={[5, 2, 3]}
-                            scale={[5, 5, 1]}
-                        />
-
-                    </Environment>
-
-                    <SceneObjects
-                        key={serviceId}
-                        config={config}
-                        rotating={
-                            rotating && !reducedMotion
-                        }
+                    <Lightformer
+                        intensity={3}
+                        position={[0, 5, 0]}
+                        scale={[10, 10, 1]}
+                        rotation={[
+                            Math.PI / 2,
+                            0,
+                            0
+                        ]}
                     />
 
-                    
+                    <Lightformer
+                        intensity={2}
+                        position={[5, 2, 3]}
+                        scale={[5, 5, 1]}
+                    />
 
-                </Suspense>
+                </Environment>
+
+                <SceneObjects
+                    key={serviceId}
+                    config={config}
+                    rotating={
+                        rotating && !reducedMotion
+                    }
+                />
+
+                
 
                 <OrbitControls
                     target={[0, 0.8, 0]}

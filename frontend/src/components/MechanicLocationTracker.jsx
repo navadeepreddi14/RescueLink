@@ -16,6 +16,11 @@ export default function MechanicLocationTracker({
     assignment
 }) {
 
+    if (assignment.status !== "EN_ROUTE") return null;
+    return <ActiveTracker key={assignment.id} assignment={assignment} />;
+}
+
+function ActiveTracker({ assignment }) {
     const [mode, setMode] = useState("IDLE");
 
     const [error, setError] = useState("");
@@ -289,23 +294,7 @@ export default function MechanicLocationTracker({
         tick();
     }
 
-    useEffect(() => {
-
-        if (!trackingAllowed) {
-
-            cleanupTracking();
-
-            setMode("IDLE");
-        }
-
-        return cleanupTracking;
-
-    }, [assignment.id, trackingAllowed]);
-
-    if (!trackingAllowed) {
-
-        return null;
-    }
+    useEffect(() => cleanupTracking, []);
 
     return (
 

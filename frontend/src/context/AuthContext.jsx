@@ -1,5 +1,4 @@
 import {
-    createContext,
     useCallback,
     useEffect,
     useState
@@ -17,7 +16,7 @@ import {
     removeToken
 } from "../utils/tokenStorage";
 
-export const AuthContext = createContext(null);
+import { AuthContext } from "../hooks/useAuth";
 
 export function AuthProvider({ children }) {
 
@@ -115,14 +114,9 @@ export function AuthProvider({ children }) {
 
         const remaining = expiresAt - Date.now();
 
-        if (remaining <= 0) {
-            logout();
-            return;
-        }
-
         const timer = window.setTimeout(
             logout,
-            remaining
+            Math.max(0, remaining)
         );
 
         return () => window.clearTimeout(timer);
