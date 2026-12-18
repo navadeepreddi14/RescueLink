@@ -35,6 +35,14 @@ These selected routes follow the project README. See the corresponding controlle
 | GET | /api/v1/admin/users | Manage user accounts |
 | GET | /api/v1/admin/dashboard | Retrieve dashboard statistics |
 
+## Assignment lifecycle
+
+Use the assignment ID for all five PATCH operations under `/api/v1/assignments/{id}/`. In order, the mechanic uses `start-travel`, `arrive`, `start-service` and `complete-work`. The customer uses `confirm-completion`. Refresh the assignment after each change and follow the controller request DTOs for required fields.
+
+## Optional payment routes
+
+PaymentController requires `rescuelink.payment.enabled=true`. Production explicitly disables it. An existing payments table does not imply checkout is active. Standard local setup does not require gateway credentials. Keep any sandbox keys in the server environment only. Do not use real payment data for tests.
+
 ## Walk through a service request
 
 1. Sign in as a customer and a mechanic in separate sessions. Check each identity with the current-user endpoint.
