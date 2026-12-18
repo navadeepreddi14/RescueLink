@@ -101,38 +101,38 @@ RescueLink addresses these challenges through a centralized, location-aware assi
 
 ```mermaid
 flowchart TD
-&#x20;   C[Customer]
-&#x20;   M[Mechanic]
-&#x20;   A[Administrator]
+    C[Customer]
+    M[Mechanic]
+    A[Administrator]
 
-&#x20;   C --> UI[React Frontend]
-&#x20;   M --> UI
-&#x20;   A --> UI
+    C --> UI[React Frontend]
+    M --> UI
+    A --> UI
 
-&#x20;   UI <-->|REST API| SEC[Spring Security and JWT]
-&#x20;   UI <-->|WebSocket STOMP| WS[WebSocket Layer]
+    UI <-->|REST API| SEC[Spring Security and JWT]
+    UI <-->|WebSocket STOMP| WS[WebSocket Layer]
 
-&#x20;   SEC --> CTRL[REST Controllers]
-&#x20;   CTRL --> BL[Business Service Layer]
+    SEC --> CTRL[REST Controllers]
+    CTRL --> BL[Business Service Layer]
 
-&#x20;   BL --> MATCH[Mechanic Matching Engine]
-&#x20;   BL --> PRICE[Pricing Engine]
-&#x20;   BL --> ASSIGN[Assignment Engine]
-&#x20;   BL --> TRACK[Tracking and Chat]
-&#x20;   BL --> ADMIN[Administration]
+    BL --> MATCH[Mechanic Matching Engine]
+    BL --> PRICE[Pricing Engine]
+    BL --> ASSIGN[Assignment Engine]
+    BL --> TRACK[Tracking and Chat]
+    BL --> ADMIN[Administration]
 
-&#x20;   BL --> REPO[Spring Data JPA]
-&#x20;   REPO --> DB[(MySQL Database)]
+    BL --> REPO[Spring Data JPA]
+    REPO --> DB[(MySQL Database)]
 
-&#x20;   BL --> EVENTS[Spring Application Events]
-&#x20;   EVENTS --> WS
+    BL --> EVENTS[Spring Application Events]
+    EVENTS --> WS
 
-&#x20;   SCHED[Scheduled Background Tasks] --> BL
+    SCHED[Scheduled Background Tasks] --> BL
 ```
 
 ## Database Design
 
-The application uses seven core business tables.
+V1 creates seven core tables. V2 adds an eighth table, `payments`, with at most one payment per assignment. The production profile disables the payment endpoints. This setting does not undo the database migration.
 
 | Table | Responsibility |
 |---|---|
@@ -143,40 +143,42 @@ The application uses seven core business tables.
 | location_updates | Mechanic location tracking |
 | messages | Customer-mechanic communication |
 | reviews | Customer ratings and feedback |
+| payments | Optional payment state, amount, currency and gateway references |
 
 ### Entity Relationship Diagram
 
 ```mermaid
 erDiagram
-&#x20;   USERS ||--o| SERVICE_PROVIDER_PROFILES : has
-&#x20;   USERS ||--o{ ASSISTANCE_REQUESTS : creates
-&#x20;   ASSISTANCE_REQUESTS ||--o| SERVICE_ASSIGNMENTS : receives
-&#x20;   SERVICE_PROVIDER_PROFILES ||--o{ SERVICE_ASSIGNMENTS : handles
-&#x20;   SERVICE_ASSIGNMENTS ||--o{ LOCATION_UPDATES : records
-&#x20;   SERVICE_PROVIDER_PROFILES ||--o{ LOCATION_UPDATES : provides
-&#x20;   SERVICE_ASSIGNMENTS ||--o{ MESSAGES : contains
-&#x20;   USERS ||--o{ MESSAGES : sends
-&#x20;   USERS ||--o{ MESSAGES : receives
-&#x20;   SERVICE_ASSIGNMENTS ||--o| REVIEWS : receives
-&#x20;   USERS ||--o{ REVIEWS : writes
-&#x20;   SERVICE_PROVIDER_PROFILES ||--o{ REVIEWS : receives
+    SERVICE_ASSIGNMENTS ||--o| PAYMENTS : has
+    USERS ||--o| SERVICE_PROVIDER_PROFILES : has
+    USERS ||--o{ ASSISTANCE_REQUESTS : creates
+    ASSISTANCE_REQUESTS ||--o| SERVICE_ASSIGNMENTS : receives
+    SERVICE_PROVIDER_PROFILES ||--o{ SERVICE_ASSIGNMENTS : handles
+    SERVICE_ASSIGNMENTS ||--o{ LOCATION_UPDATES : records
+    SERVICE_PROVIDER_PROFILES ||--o{ LOCATION_UPDATES : provides
+    SERVICE_ASSIGNMENTS ||--o{ MESSAGES : contains
+    USERS ||--o{ MESSAGES : sends
+    USERS ||--o{ MESSAGES : receives
+    SERVICE_ASSIGNMENTS ||--o| REVIEWS : receives
+    USERS ||--o{ REVIEWS : writes
+    SERVICE_PROVIDER_PROFILES ||--o{ REVIEWS : receives
 ```
 
 ## Assistance Workflow
 
 ```mermaid
 flowchart TD
-&#x20;   A[Customer Creates Request] --> B[Find Eligible Mechanics]
-&#x20;   B --> C[Calculate Estimated Cost]
-&#x20;   C --> D[Notify Nearby Mechanics]
-&#x20;   D --> E[Mechanic Accepts Request]
-&#x20;   E --> F[Create Service Assignment]
-&#x20;   F --> G[Mechanic Travels to Customer]
-&#x20;   G --> H[Mechanic Arrives]
-&#x20;   H --> I[Service In Progress]
-&#x20;   I --> J[Submit Final Service Charges]
-&#x20;   J --> K[Customer Confirms Completion]
-&#x20;   K --> L[Customer Submits Review]
+    A[Customer Creates Request] --> B[Find Eligible Mechanics]
+    B --> C[Calculate Estimated Cost]
+    C --> D[Notify Nearby Mechanics]
+    D --> E[Mechanic Accepts Request]
+    E --> F[Create Service Assignment]
+    F --> G[Mechanic Travels to Customer]
+    G --> H[Mechanic Arrives]
+    H --> I[Service In Progress]
+    I --> J[Submit Final Service Charges]
+    J --> K[Customer Confirms Completion]
+    K --> L[Customer Submits Review]
 ```
 
 ## Technical Highlights
@@ -442,6 +444,10 @@ These enhancements are planned and are not part of the currently verified implem
 Core application modules have been implemented. The project is currently undergoing testing, security verification and documentation.
 
 This is an educational portfolio project and is not intended to replace professional emergency response services.
+
+## Third-party assets
+
+The model files have their own terms. See [vehicle credits](frontend/public/models/vehicles/CREDITS.txt) and [mechanic and workshop credits](frontend/public/models/mechanics/CREDITS.txt) before redistributing assets. Preserve source notices and attribution for the CC BY model.
 
 ## Author
 
