@@ -1,14 +1,16 @@
+![RescueLink — Real-time roadside assistance](.github/readme-banner.svg)
+
 # RescueLink — Real-Time Roadside Assistance Platform
 
-![Java](https://img.shields.io/badge/Java-21-orange)
-![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.0.10-brightgreen)
-![React](https://img.shields.io/badge/React-19-blue)
-![MySQL](https://img.shields.io/badge/MySQL-8.0-blue)
-![Security](https://img.shields.io/badge/Security-JWT-red)
-![WebSocket](https://img.shields.io/badge/WebSocket-STOMP-purple)
-![Status](https://img.shields.io/badge/Status-Under%20Testing-yellow)
+![Java](https://img.shields.io/badge/Java-21-orange?style=for-the-badge)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.0.10-brightgreen?style=for-the-badge)
+![React](https://img.shields.io/badge/React-19-blue?style=for-the-badge)
+![MySQL](https://img.shields.io/badge/MySQL-8.0-blue?style=for-the-badge)
+![Security](https://img.shields.io/badge/Security-JWT-red?style=for-the-badge)
+![WebSocket](https://img.shields.io/badge/WebSocket-STOMP-purple?style=for-the-badge)
+![Status](https://img.shields.io/badge/Status-Under%20Testing-yellow?style=for-the-badge)
 
-[Local setup](#getting-started) · [API guide](docs/API_DOCUMENTATION.md) · [Architecture](docs/ARCHITECTURE.md) · [Database](docs/DATABASE_DESIGN.md) · [Testing](docs/TESTING.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+[Live demo](https://rescuelink-theta.vercel.app/) · [Local setup](#getting-started) · [API guide](docs/API_DOCUMENTATION.md) · [Architecture](docs/ARCHITECTURE.md) · [Database](docs/DATABASE_DESIGN.md) · [Testing](docs/TESTING.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
 ## Overview
 
