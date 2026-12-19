@@ -43,7 +43,7 @@ jobs:
                 await page.setViewportSize({width, height:850})
                 await page.goto('http://127.0.0.1:8173/')
                 await page.locator('#root').waitFor({timeout:10000})
-                await page.waitForFunction(() => document.querySelector('#root').innerText.trim().length > 40, null, {timeout:10000})
+                await page.getByText('Request assistance', {exact: true}).first().waitFor({timeout:30000})
                 await page.evaluate(async () => {
                   await document.fonts.ready
                   for (const a of document.getAnimations()) if (a.effect?.getTiming().iterations === 1) a.finish()
