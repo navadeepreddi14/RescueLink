@@ -453,24 +453,28 @@ export default function CustomerDashboard() {
         
 
             {error && (
-                <div className="rl-error">{error}</div>
+                <div className="rl-error" role="alert">{error}</div>
             )}
 
             {success && (
-                <div className="rl-success">{success}</div>
+                <div className="rl-success" role="status">{success}</div>
             )}
 
             {loading ? (
 
-                <section className="rl-panel">
-                    Loading dashboard...
+                <section className="rl-panel" role="status">
+                    Loading dashboard…
                 </section>
 
             ) : loadFailed ? (
 
                 <section className="rl-panel">
-                    Unable to load dashboard.
-                    Please refresh and try again.
+                    <h2>Dashboard unavailable</h2>
+                    <p>Check your connection, then reload your requests.</p>
+                    <button type="button" className="primary-button"
+                            onClick={loadDashboard} disabled={busy || loading}>
+                        Reload dashboard
+                    </button>
                 </section>
 
             ) : activeRequest ? (
