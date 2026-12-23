@@ -3,7 +3,7 @@ import { getToken, removeToken } from "../utils/tokenStorage";
 
 const axiosInstance = axios.create({
     baseURL: import.meta.env.VITE_API_BASE_URL,
-    timeout: 10000,
+    timeout: 30000,
     headers: {
         "Content-Type": "application/json"
     }
@@ -16,6 +16,11 @@ axiosInstance.interceptors.request.use(
         const isPublicAuthRequest =
             config.url === "/auth/login" ||
             config.url === "/auth/register";
+
+        // Auth requests may need extra time when the free backend wakes up.
+        if (isPublicAuthRequest) {
+            config.timeout = 90000;
+        }
 
         if (token && !isPublicAuthRequest) {
             config.headers.Authorization = `Bearer ${token}`;
